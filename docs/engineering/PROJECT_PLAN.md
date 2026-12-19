@@ -1,0 +1,63 @@
+# Project management and implementation plan
+Baseline proposal: v4.1-ISO. Status: draft; no implementation gate passed.
+Updated: 2026-12-19. Approval owner: repository owner (pending).
+
+## Objective and scope
+Deliver independently installable host plugins Writer, Assets and Editor using versioned shared contracts and local workspace; no standalone application or new cloud service. A creator can complete one episode, switch providers, recover interrupted jobs without duplicate spend, and export a verified cut plus an editable handoff.
+
+## Framework and standards baseline
+| Reference | Project application |
+|---|---|
+| ISO/IEC 29110-4-1:2018; ISO/IEC 29110-5-1-2:2025 (Basic profile) | Lightweight project management and software implementation life cycle for a small team |
+| ISO 9001:2026 | Requirements management, quality objectives, review, measuring results, feedback and corrective action |
+| ISO/IEC 27001:2022 + Amd 1:2024 | Security governance, scope, risk assessment/treatment, review and improvement |
+| ISO/IEC 27002:2022 | Select and implement relevant security controls; record applicability and evidence |
+
+This is a practical, project-level alignment proposal, not a formal clause-by-clause assessment or certification. Obtain applicable standards, agree organization scope, review any transition arrangements, and perform an independent gap assessment if formal conformity is required. ISO/IEC 27002 is guidance, not a certifiable management system.
+
+Official references:
+- https://www.iso.org/standard/67223.html
+- https://www.iso.org/standard/82669.html
+- https://www.iso.org/standard/9001
+- https://www.iso.org/standard/27001
+- https://www.iso.org/standard/88435.html
+- https://www.iso.org/standard/75652.html
+
+## Roles
+| Role | Accountability |
+|---|---|
+| Owner / product authority | Agreement, prioritization, project approval, external cost/upload approval, release and acceptance |
+| Project lead | Plan and assess changes, track milestones, risk and actions |
+| Developer / AI implementation assistant | Design, implement, document, test; surface uncertainties; cannot approve own deliverable |
+| Reviewer / QA | Verify acceptance/test evidence and evaluate residual risks; seek separate reviewer where practical |
+| Security owner | Approve risk treatment, access, incident response and private evidence handling |
+
+For a one-person project, roles may be combined but reviews and approvals are logged; AI-generated work requires human acceptance. Identify named role holders privately.
+
+## Lifecycle
+| Activity | Work product and evidence |
+|---|---|
+| PM planning | Scope/agreement, approved SRS, estimate, prioritized issues, schedule, risks, roles, configuration list |
+| PM execution | Issue/PR activity, versioned status, change requests, progress and actual cost/time |
+| PM assessment/control | Review milestones, compare planned vs actual, handle deviations, update risks/actions |
+| PM closure | Accepted release, known issues, handoff, archived evidence, lessons learned |
+| SI initiation | Approved requirement and iteration plan |
+| SI requirements | SRS and traceability, verification of completeness, owner validation of desired outcome |
+| SI architecture/design | ADRs, contracts, trust boundaries, reviewed design |
+| SI construction | Source commits, build outputs, reproducible dependencies, unit tests |
+| SI integration/test | Integration and contract tests, actual provider probe where authorized, defect log, regression |
+| SI delivery | Versioned release, verification/validation record, installation and recovery guide, owner acceptance |
+
+## Milestones (not calendar commitments)
+| Gate | Deliverables | Exit evidence |
+|---|---|---|
+| P0 | Compatibility spike, package/host layout, environment probe, local MCP, synthetic fixture workspace | Host/OS/architecture/version matrix; shared workspace proof; verified tool availability or explicit unsupported result |
+| P1 | Shared core, stable IDs, revisions, provider registry, approval/ledger; Writer | One approved draft; exact 40/50-scene fixture; route switch; restart and schema tests |
+| P2 | Assets; manual/import, optional host image; Meta browser + approved 6-scene pilot; ElevenLabs timing | Provider capability evidence; resume/reconcile; verified downloads; voice/timestamp test; fallback if unsupported |
+| P3 | Editor (media probe/normalization, timeline, audio/captions, render, CapCut handoff) | Six-clip valid portrait render; Thai subtitle check; actual handoff acceptance or recorded blocker |
+| P4 | Full episode plus scale | Approved complete episode; configured scene count; render/manifest; cost/time metrics; manual effort and known constraints |
+
+No live provider test, credentials, payment or publication is authorized by this plan. Ask the owner when required.
+
+## Configuration, change and records
+Main holds reviewed baseline. Requirement/design revisions, package versions, tool/model versions where available, tests and manifests identify their source commit. Changes describe impact, cost, security, data, test and acceptance, with owner disposition. Maintain traceability and ADRs. Use short-lived branches and PRs, recommend enforceable main branch rules and mandatory checks once repository admin enables them. Private test evidence (real media/accounts) stays outside public Git with access controls and non-sensitive evidence references.

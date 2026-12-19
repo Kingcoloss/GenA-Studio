@@ -1,0 +1,54 @@
+# Builds and dependencies
+node_modules/
+dist/
+build/
+coverage/
+.pnpm-store/
+*.tsbuildinfo
+__pycache__/
+.pytest_cache/
+# Secrets and browser sessions
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+cookies.json
+cookie.json
+storageState.json
+storage-state.json
+auth-state.json
+**/.auth/
+**/browser-profiles/
+**/playwright-profiles/
+**/profiles/
+**/secrets/
+**/credentials/
+# Local project and media data
+**/workspace/
+**/workspaces/
+**/project-data/
+**/generated/
+**/downloads/
+**/staging/
+**/exports/
+**/logs/
+**/render-cache/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.zip
+# Tooling and OS
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

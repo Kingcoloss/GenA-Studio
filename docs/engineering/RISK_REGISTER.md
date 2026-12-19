@@ -1,0 +1,15 @@
+# Initial risk register
+Status: draft assessments; evidence pending. Scoring method: SECURITY_PLAN.md. Residual risk unassessed until treatment verified.
+
+| Risk | L x I | Proposed treatment | Evidence needed | Owner |
+|---|---|---|---|---|
+| R-01 secrets or browser sessions exposed via public Git/ZIP/log | 4x5=20 | private profile storage, denylist, redaction, secret scanning, access review | path/redaction/secret scan tests | Security |
+| R-02 paid duplicate generation due to ambiguous UI or crash | 4x4=16 | submission ledger, reservation, UNKNOWN_SUBMISSION, explicit reconciliation | crash fixture and reconciliation test | Core |
+| R-03 unapproved private upload or injection from provider content | 3x5=15 | scoped approval, canonical paths and provider origin allowlist, untrusted data | upload denial and prompt injection fixtures | Security |
+| R-04 provider UI, quota or capabilities change | 5x3=15 | probes, typed error, pause/recover, user-approved fallback | real capability pilot, mock UI changes | Assets |
+| R-05 wrong scene revision / project corruption | 3x5=15 | immutable revisions, hashes, journal, leases, backups | concurrency/crash/restore tests | Core |
+| R-06 incompatible host/OS/architecture or CapCut handoff | 4x3=12 | P0 matrix, test real target versions, manual handoff fallback | compatibility / reopen proof | Editor |
+| R-07 insecure dependencies or media parser input | 3x5=15 | pin reviewed deps, scan, validate media, size limits, isolated processing | dependency report and malformed media tests | Developer |
+| R-08 portrait render, incomplete assets, narration timing defects | 4x3=12 | exact coverage, frame timeline, ffprobe, human QC | end-to-end synthetic and actual acceptance | QA |
+| R-09 local disk loss / incomplete backup | 3x5=15 | disk preflight, consistent backup, periodic restore test | restore and disk failure test | Owner |
+| R-10 uncertain cost/latency/quality assumptions | 4x3=12 | sample pilot; cost and accepted asset metrics; explicit budget approval | observed benchmark with limitations | Project lead |
