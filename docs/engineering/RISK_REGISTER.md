@@ -36,3 +36,12 @@ No inherited Node/pnpm evidence is a Bun compatibility claim.
 
 Inherent ratings unchanged; residual TBD until respective evidence and owner sign-off.
 See THREAT_MODEL.md and ENGINEERING_STANDARDS.md.
+
+## Creator workflow change (issue #4; provisional)
+| Risk | Inherent | Proposed treatment | Evidence / owner |
+|---|---|---|---|
+| R-17 master drift across scenes/providers | 4x4=16 | master revision binding, capability probe, six-panel pilot, human QC and selective repair | seeded drift and actual QC / Assets |
+| R-18 confusing or stale approval causing wrong output or unapproved spend | 3x5=15 | explicit revision-bound decisions; separate consent, invalidate dependencies, plain-language context | negative approval/replay and usability tests / Core |
+| R-19 host review UI not accessible or supported | 3x3=9 | ordered text/file fallback, plain-language status and recovery, host-specific testing | usability and compatibility evidence / QA |
+| R-20 paid preview or unnecessary regeneration | 4x4=16 | disclose preview cost, scoped permission and reserve budget, selective retry/reconcile | cost and rejection fixtures / Assets |
+Residual risk unassessed; no treatment claimed complete.

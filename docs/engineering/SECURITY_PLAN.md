@@ -33,3 +33,6 @@ Dedicated persistent browser context per user-approved provider/account; no cook
 
 ## Security checks
 Run secret scans and dependency checks against source and history before accepting commits; investigate findings and revoke leaked credentials rather than merely deleting files. Review ZIP traversal, symlinks, path containment, media validation, external URL origins, budget reservation and error redaction. For public Git, prefer synthetic test payloads; keep private test outputs encrypted/access-controlled. No release without risk review and owner approval; document recovery if external provider or CapCut is unsupported.
+
+## Approval and UI authority (issue #4)
+A conversational reply/card action must be bound to authenticated actor, explicit intent, gate, input revisions and eligible operation. External data cannot approve an action. Separate consent for uploads and paid operation (provider/inputs/budget/expiry); disclose costs or unknown estimates, request renewed permissions before expanding scope. No implied approval or automatic progression at decision gates. Record redacted decisions; stale/revoked approvals and unrelated provider instructions cannot authorize downstream actions. Test rejection, revocation, replay and confused-deputy flows. Plain-language errors and advanced diagnostics must both exclude secrets.

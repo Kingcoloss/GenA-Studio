@@ -28,3 +28,6 @@ Record baseline and target changes in issue/PR; actual values unknown until meas
 
 ## Evidence
 Issue -> requirement -> change/ADR -> commit/PR -> test run or manual validation -> defect resolution -> release/acceptance. A PR number alone is not test evidence. Record command, version, date, outcome, artifact checksum where relevant, reviewer and limitations.
+
+## Creator usability and continuity (issue #4)
+Proposed acceptance: at least 4 of 5 representative non-technical creators complete the six-scene workflow without technical instructions; include a rejected panel and resume, measure task success/time/blockers, obtain feedback and retest. Test Thai status and ordered text fallback; verify no silent approvals, no unnecessary regenerations and exact actual counts. Human reviews faces, wardrobe, props, setting and scene continuity; automated flags are advisory. These targets are not evidence of conformity or achieved metrics.

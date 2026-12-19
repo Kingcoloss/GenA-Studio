@@ -23,3 +23,9 @@ Implement EDT requirements; research and verify desktop integration and local me
 
 ## EPIC-P4 — Full episode and release
 Validate actual complete episode, interruption and recovery, verified assets/ZIP, final render, compatibility and measurements. Record owner acceptance.
+
+## Issue #4 — v4.2 creator workflow additions (pending)
+- [ ] P1 CORE-11, WRI-10, NFR-11: explicit gates, scoped consent, locked masters, conversational guided setup and optional advanced mode.
+- [ ] P2 AST-10/11/12, NFR-12: ordered storyboard, independent portrait assets, advisory QC, batch decisions and selective repair, progress and accessible text fallback.
+- [ ] P3 EDT-11: approved panel-to-clip mapping, narrative time fit, rough/final review.
+- [ ] P4 NFR-13: representative non-technical usability validation; target 4/5 successful 6-scene workflows, report failures, timing, corrective actions and retest.
