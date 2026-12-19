@@ -1,22 +1,22 @@
 {
-  "name": "short-media-studio",
+  "name": "gena-studio",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.25.0",
-  "engines": { "node": ">=24 <25", "pnpm": ">=11 <12" },
-  "scripts": {
-    "test": "node --test tests/*.test.ts",
-    "check:architecture": "node scripts/check-architecture.mjs",
-    "check:baseline": "python3 scripts/check_baseline.py",
-    "check": "pnpm run check:architecture && pnpm run check:baseline && pnpm test"
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": "1.5.0"
   },
-  "devDependencies": {
-    "@short-media-studio/domain": "workspace:*",
-    "@short-media-studio/application": "workspace:*",
-    "@short-media-studio/infrastructure": "workspace:*",
-    "@short-media-studio/writer": "workspace:*",
-    "@short-media-studio/assets": "workspace:*",
-    "@short-media-studio/editor": "workspace:*"
-  }
+  "scripts": {
+    "test": "bun test ./tests",
+    "check:architecture": "bun scripts/check-architecture.mjs",
+    "check:baseline": "bun scripts/check-baseline.mjs",
+    "check:types": "bun check",
+    "check": "bun run check:architecture && bun run check:baseline && bun run check:types && bun test ./tests"
+  },
+  "workspaces": [
+    "packages/*",
+    "plugins/*",
+    "tests"
+  ]
 }

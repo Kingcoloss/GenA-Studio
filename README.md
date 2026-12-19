@@ -1,8 +1,8 @@
-# ShortMediaStudio
+# GenA Studio
 
-Short-form series production through three independent AI-host plugins: Writer,
-Assets, and Editor. A shared local core follows Clean Architecture. No standalone
-application or new cloud service.
+Formerly ShortMediaStudio. Three independent AI-host plugins for short-form
+series production: Writer, Assets, and Editor. A shared local core follows Clean
+Architecture. No standalone application or new cloud service.
 
 ## P0 foundation
 
@@ -10,27 +10,38 @@ application or new cloud service.
 - `packages/application/`: use cases and outbound ports.
 - `packages/infrastructure/`: replaceable synthetic repository and capability adapters.
 - `plugins/{writer,assets,editor}/`: separate inbound interfaces.
-- `tests/`: offline fixture tests.
+- `tests/`: fixture tests using `bun:test`.
 
-Node.js 24 and pnpm 11.25.0 are the locally verified foundation; Python 3 is used
-for the engineering-baseline check. Run from a checkout:
+## Runtime and installation
+
+Target: **Bun 1.5.0** for runtime, package management, scripts, TypeScript checking,
+and tests. See [Bun migration evidence](docs/engineering/P0_BUN_MIGRATION.md).
+
+Run from a checkout with Bun 1.5.0 installed:
 
 ```sh
-pnpm install --frozen-lockfile --offline --ignore-scripts
-pnpm run check
+bun --version
+bun install --ignore-scripts
+bun run check
 ```
 
-Node runs erasable TypeScript directly. No compiler or third-party runtime
-dependencies are installed in this starter; strict TypeScript compilation is
-a remaining P0 task. Host registration, MCP transport, persistent SQLite,
-real provider integrations, media editing and CapCut are not implemented yet.
-Do not use fixture services with real project data.
+The first native Bun installation must generate and review `bun.lock`; commit
+that generated file, then use `bun install --frozen-lockfile --ignore-scripts`
+for reproducible installs. No hand-authored or unverified lockfile is supplied.
+No Node or pnpm runtime is required by the proposed development commands.
+
+**Status:** Bun is not installed in the migration workspace. No native Bun
+install, strict typecheck or test result is asserted yet. Host registration,
+MCP transport, persistent SQLite, real provider integrations, media editing and
+CapCut are not implemented. Fixture services are not for real project data.
 
 ## Engineering
 
 - [Clean Architecture ADR](docs/engineering/adr/0001-clean-architecture.md)
+- [Bun and product naming ADR](docs/engineering/adr/0002-bun-runtime-and-rename.md)
 - [Architecture](docs/engineering/ARCHITECTURE.md)
-- [P0 evidence and limitations](docs/engineering/P0_FOUNDATION_EVIDENCE.md)
+- [P0 foundation evidence (historical)](docs/engineering/P0_FOUNDATION_EVIDENCE.md)
+- [Bun migration evidence](docs/engineering/P0_BUN_MIGRATION.md)
 - [Project plan](docs/engineering/PROJECT_PLAN.md)
 - [Requirement matrix](docs/engineering/TRACEABILITY.md)
 - [Contributing](CONTRIBUTING.md)

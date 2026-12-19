@@ -3,7 +3,9 @@
 Date: 2026-12-19 | Issue #2 | Proposed version 0.1.0
 Status: **partial P0**, pending PR review and remaining compatibility gates.
 
-## Environment and execution
+## Historical pre-migration environment and execution
+
+The original Clean Architecture commit was verified with Node/pnpm. These results are retained as history, **not Bun acceptance**. See [Bun migration evidence](P0_BUN_MIGRATION.md).
 
 | Item | Observed |
 |---|---|
@@ -30,7 +32,7 @@ Executed from the source root:
 | CORE-02 | Runtime profile validation incl. safe ID, configured scenes and portrait ratio | Full SRS profile fields, versioned schema, persisted revisions |
 | CORE-04 | Explicit capability/provider/route match; unsupported route denied; no fallback | Actual probes, provider/model identity, registration and operation support |
 | NFR-04 | Repository/capability ports and injection; scoped facades; inward dependency guard | Production adapter lifecycle, typed errors at MCP boundary, contract versioning |
-| NFR-05 | Linux x64 runtime proof; pinned package manager and native TS syntax | Windows/macOS x64/ARM64 and host matrix, compiler, portable workspace |
+| NFR-05 | Historical Linux x64 Node/pnpm proof; Bun migration requires new runtime evidence | Windows/macOS x64/ARM64 and host matrix, compiler, portable workspace |
 
 Requirement matrix intentionally remains Pending; these tests do not satisfy
 full product acceptance. Fixture adapters neither call real providers nor
@@ -50,7 +52,7 @@ plans before release.
 
 ## Next P0 tasks
 
-- Install/pin reviewed TypeScript compiler, enforce strict typecheck and add hosted CI.
+- Validate the Bun-native lockfile, strict typecheck and test suite; add hosted CI.
 - Confirm host manifest/tool schema and MCP SDK/runtime with actual smoke test.
 - Choose SQLite and workspace adapters, add durable revision and lease tests.
 - Probe separate target OS/architecture and real CapCut capability later.

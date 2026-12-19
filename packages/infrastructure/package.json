@@ -1,11 +1,11 @@
 {
-  "name": "@short-media-studio/infrastructure",
+  "name": "@gena-studio/infrastructure",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "exports": "./src/index.ts",
   "dependencies": {
-    "@short-media-studio/domain": "workspace:*",
-    "@short-media-studio/application": "workspace:*"
+    "@gena-studio/domain": "workspace:*",
+    "@gena-studio/application": "workspace:*"
   }
 }

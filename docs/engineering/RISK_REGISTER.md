@@ -17,3 +17,9 @@ Status: draft assessments; evidence pending. Scoring method: SECURITY_PLAN.md. R
 ## P0 foundation update (issue #2)
 - R-04/R-05/R-06/R-07: dependency inversion and synthetic route/repository tests provide partial evidence only. Actual capability, persistent recovery, cross-platform tests and tool/dependency security checks remain pending. No residual risk acceptance or treatment closure.
 - Compiler and CI are not yet enabled; strict config and local runtime checks do not replace static typing and release security checks.
+
+## Bun migration update (ADR-0002)
+R-06/R-07 remain open. The target toolchain changed to Bun 1.5.0. Runtime
+availability, generated lockfile, strict typecheck and Bun-native tests are
+mandatory before acceptance; verify each OS/architecture, host and provider SDK.
+No inherited Node/pnpm evidence is a Bun compatibility claim.

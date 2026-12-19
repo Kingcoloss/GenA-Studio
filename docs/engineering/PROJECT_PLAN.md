@@ -3,7 +3,7 @@ Baseline proposal: v4.1-ISO. Status: draft; no implementation gate passed.
 Updated: 2026-12-19. Approval owner: repository owner (pending).
 
 ## Objective and scope
-Deliver independently installable host plugins Writer, Assets and Editor using versioned shared contracts and local workspace; no standalone application or new cloud service. A creator can complete one episode, switch providers, recover interrupted jobs without duplicate spend, and export a verified cut plus an editable handoff.
+GenA Studio (formerly ShortMediaStudio) will deliver independently installable host plugins Writer, Assets and Editor using versioned shared contracts and local workspace; no standalone application or new cloud service. A creator can complete one episode, switch providers, recover interrupted jobs without duplicate spend, and export a verified cut plus an editable handoff.
 
 ## Framework and standards baseline
 | Reference | Project application |

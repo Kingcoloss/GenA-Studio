@@ -1,5 +1,5 @@
 /**
- * Enterprise rules only. No provider SDK, persistence, host, Node I/O or UI.
+ * Enterprise rules only. No provider SDK, persistence, host, runtime I/O or UI.
  * Bounds are preliminary P0 safety constraints, not creative policy.
  */
 export const CAPABILITIES = [

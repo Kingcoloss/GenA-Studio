@@ -1,12 +1,12 @@
-import test from "node:test";
+import { test } from "bun:test";
 import assert from "node:assert/strict";
-import { createProjectProfile, parseRouteRequest } from "@short-media-studio/domain";
-import { createStudioServices } from "@short-media-studio/application";
-import { FixtureCapabilityRegistry, InMemoryProjectRepository } from "@short-media-studio/infrastructure";
-import { createWriterPlugin } from "@short-media-studio/writer";
-import { createAssetsPlugin } from "@short-media-studio/assets";
-import { createEditorPlugin } from "@short-media-studio/editor";
-import type { RouteRequest } from "@short-media-studio/domain";
+import { createProjectProfile, parseRouteRequest } from "@gena-studio/domain";
+import { createStudioServices } from "@gena-studio/application";
+import { FixtureCapabilityRegistry, InMemoryProjectRepository } from "@gena-studio/infrastructure";
+import { createWriterPlugin } from "@gena-studio/writer";
+import { createAssetsPlugin } from "@gena-studio/assets";
+import { createEditorPlugin } from "@gena-studio/editor";
+import type { RouteRequest } from "@gena-studio/domain";
 
 const profile = { id: "synthetic-story", episodeCount: 3, scenesPerEpisode: 40,
   maxEpisodeSeconds: 240, aspectRatio: "9:16" };

@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
-const prefix = "@short-media-studio/";
+const prefix = "@gena-studio/";
 const rules = {
   "packages/domain": [],
   "packages/application": ["domain"],

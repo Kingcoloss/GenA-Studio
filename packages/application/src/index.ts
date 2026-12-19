@@ -1,8 +1,8 @@
 /** Use cases and outbound ports; infrastructure implements these ports. */
 import {
   createProjectProfile, parseProjectId, parseRouteRequest
-} from "@short-media-studio/domain";
-import type { Capability, ProjectProfile, RouteRequest } from "@short-media-studio/domain";
+} from "@gena-studio/domain";
+import type { Capability, ProjectProfile, RouteRequest } from "@gena-studio/domain";
 
 export interface ProjectRepository {
   findById(id: string): Promise<ProjectProfile | undefined>;

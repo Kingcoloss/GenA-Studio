@@ -46,7 +46,7 @@ Application cannot depend on infrastructure, providers or plugins.
 - `plugins/writer`, `plugins/assets`, `plugins/editor`: independent host-agnostic inbound facades. Actual manifests, MCP servers and composition roots are to be implemented and tested per host.
 - `tests`: local unit and synthetic integration/ports tests. Live provider evaluation is separate.
 
-Baseline: TypeScript, Node 24 LTS, pnpm; future runtime adapters may adopt
+Target baseline: TypeScript, Bun 1.5.0 runtime/package manager/test runner ([ADR-0002](adr/0002-bun-runtime-and-rename.md); native validation pending); future runtime adapters may adopt
 Zod, SQLite, MCP SDK, Playwright, FFmpeg/ffprobe and Sharp/ImageMagick after
 compatibility and dependency review. See [ADR-0001](adr/0001-clean-architecture.md)
 and [P0 evidence](P0_FOUNDATION_EVIDENCE.md).

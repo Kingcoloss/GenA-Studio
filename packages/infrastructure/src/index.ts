@@ -1,9 +1,9 @@
 /** P0 fixture adapters only; no real account, persistent storage or SDK. */
-import { createProjectProfile, parseRouteRequest } from "@short-media-studio/domain";
-import type { ProjectProfile, RouteRequest } from "@short-media-studio/domain";
+import { createProjectProfile, parseRouteRequest } from "@gena-studio/domain";
+import type { ProjectProfile, RouteRequest } from "@gena-studio/domain";
 import type {
   ProjectRepository, ProviderCapabilityPort
-} from "@short-media-studio/application";
+} from "@gena-studio/application";
 
 export class InMemoryProjectRepository implements ProjectRepository {
   readonly #projects = new Map<string, ProjectProfile>();
