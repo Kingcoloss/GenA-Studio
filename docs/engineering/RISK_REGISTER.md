@@ -13,3 +13,7 @@ Status: draft assessments; evidence pending. Scoring method: SECURITY_PLAN.md. R
 | R-08 portrait render, incomplete assets, narration timing defects | 4x3=12 | exact coverage, frame timeline, ffprobe, human QC | end-to-end synthetic and actual acceptance | QA |
 | R-09 local disk loss / incomplete backup | 3x5=15 | disk preflight, consistent backup, periodic restore test | restore and disk failure test | Owner |
 | R-10 uncertain cost/latency/quality assumptions | 4x3=12 | sample pilot; cost and accepted asset metrics; explicit budget approval | observed benchmark with limitations | Project lead |
+
+## P0 foundation update (issue #2)
+- R-04/R-05/R-06/R-07: dependency inversion and synthetic route/repository tests provide partial evidence only. Actual capability, persistent recovery, cross-platform tests and tool/dependency security checks remain pending. No residual risk acceptance or treatment closure.
+- Compiler and CI are not yet enabled; strict config and local runtime checks do not replace static typing and release security checks.

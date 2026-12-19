@@ -1,0 +1,10 @@
+{
+  "name": "@short-media-studio/application",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@short-media-studio/domain": "workspace:*"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "short-media-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=24 <25", "pnpm": ">=11 <12" },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "check:baseline": "python3 scripts/check_baseline.py",
+    "check": "pnpm run check:architecture && pnpm run check:baseline && pnpm test"
+  },
+  "devDependencies": {
+    "@short-media-studio/domain": "workspace:*",
+    "@short-media-studio/application": "workspace:*",
+    "@short-media-studio/infrastructure": "workspace:*",
+    "@short-media-studio/writer": "workspace:*",
+    "@short-media-studio/assets": "workspace:*",
+    "@short-media-studio/editor": "workspace:*"
+  }
+}
