@@ -1,0 +1,79 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "gena-studio",
+    },
+    "packages/application": {
+      "name": "@gena-studio/application",
+      "version": "0.1.0",
+      "dependencies": {
+        "@gena-studio/domain": "workspace:*",
+      },
+    },
+    "packages/domain": {
+      "name": "@gena-studio/domain",
+      "version": "0.1.0",
+    },
+    "packages/infrastructure": {
+      "name": "@gena-studio/infrastructure",
+      "version": "0.1.0",
+      "dependencies": {
+        "@gena-studio/application": "workspace:*",
+        "@gena-studio/domain": "workspace:*",
+      },
+    },
+    "plugins/assets": {
+      "name": "@gena-studio/assets",
+      "version": "0.1.0",
+      "dependencies": {
+        "@gena-studio/application": "workspace:*",
+        "@gena-studio/domain": "workspace:*",
+      },
+    },
+    "plugins/editor": {
+      "name": "@gena-studio/editor",
+      "version": "0.1.0",
+      "dependencies": {
+        "@gena-studio/application": "workspace:*",
+        "@gena-studio/domain": "workspace:*",
+      },
+    },
+    "plugins/writer": {
+      "name": "@gena-studio/writer",
+      "version": "0.1.0",
+      "dependencies": {
+        "@gena-studio/application": "workspace:*",
+        "@gena-studio/domain": "workspace:*",
+      },
+    },
+    "tests": {
+      "name": "@gena-studio/foundation-tests",
+      "version": "0.1.0",
+      "devDependencies": {
+        "@gena-studio/application": "workspace:*",
+        "@gena-studio/assets": "workspace:*",
+        "@gena-studio/domain": "workspace:*",
+        "@gena-studio/editor": "workspace:*",
+        "@gena-studio/infrastructure": "workspace:*",
+        "@gena-studio/writer": "workspace:*",
+      },
+    },
+  },
+  "packages": {
+    "@gena-studio/application": ["@gena-studio/application@workspace:packages/application"],
+
+    "@gena-studio/assets": ["@gena-studio/assets@workspace:plugins/assets"],
+
+    "@gena-studio/domain": ["@gena-studio/domain@workspace:packages/domain"],
+
+    "@gena-studio/editor": ["@gena-studio/editor@workspace:plugins/editor"],
+
+    "@gena-studio/foundation-tests": ["@gena-studio/foundation-tests@workspace:tests"],
+
+    "@gena-studio/infrastructure": ["@gena-studio/infrastructure@workspace:packages/infrastructure"],
+
+    "@gena-studio/writer": ["@gena-studio/writer@workspace:plugins/writer"],
+  }
+}

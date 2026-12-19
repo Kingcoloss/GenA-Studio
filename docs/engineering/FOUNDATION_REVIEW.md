@@ -35,3 +35,20 @@ reviewed PR if it regresses functionality; do not force-push.
 - Bun executable absent; GitHub and npm downloads timed out. Do not treat local
   Node evidence as Bun acceptance. Workflow will attempt native lock generation
   if missing and emit recovery evidence, then fail until lock is committed.
+
+## Native CI recovery record
+Run 50446501732 at b476ea369918736d50def852133b742f4fd04194 on ubuntu-24.04:
+native Bun 1.5.0 (revision 9749a871a) generated lock and completed frozen install;
+architecture, baseline, contract, tracked scan, typecheck (7 files) and tests
+(13 pass / 0 fail) passed. The final committed-lock guard failed intentionally.
+Artifact 17291859304 SHA-256 6ac71471201540af054414d66c3baf9bbff2eb256d4bc7a9796c5dfb7b72e4c1;
+ZIP and both entry checksums verified. Native bun.lock SHA-256
+b6fe8688a24a7b2ed00a7db19a90f1276d4361211f1dc0b0f6bf1617b8dc7bde is committed
+byte-for-byte from this artifact, not manually created. Updated pinned Actions
+to official Node 24 releases after deprecation warnings. Rerun on new head required.
+Main ruleset 29966271 active: default branch only, no force pushes/deletion, PR
+and resolved conversations, strict Foundation / Bun 1.5.0 required from GitHub
+Actions, no bypass. Required independent approvals = 0 (single-owner workflow);
+owner review is manual. Add a separate required reviewer when available.
+Run: https://github.com/Kingcoloss/GenA-Studio/actions/runs/50446501732
+Ruleset: https://github.com/Kingcoloss/GenA-Studio/rules/29966271
