@@ -22,16 +22,34 @@ flowchart TD
   E --> K[CapCut handoff]
 ```
 
-## Proposed package layout
-- packages/contracts: validated schemas, stable IDs, typed errors, protocol versions.
-- packages/workspace, project-store: safe paths, journal, hashes, SQLite, revisions, leases.
-- packages/provider-registry: capabilities, route negotiation, adapters, quotes and approvals.
-- packages/browser: dedicated user-selected, persistent Playwright profiles (private outside project).
-- packages/media: FFmpeg/ffprobe; local image normalization/finishing and timeline/render.
-- plugins/writer, plugins/assets, plugins/editor: independent host manifests/skills and MCP entrypoints as supported by verified host.
-- tests: unit, integration, contract, synthetic fixtures. Actual provider evaluation is separate.
+## Clean Architecture base (ADR-0001)
+The owner selected Clean Architecture on 2026-12-19. The P0 starter
+implements a host-independent, dependency-inverted slice, with all features
+beyond that slice still planned.
 
-Proposed technology: TypeScript, Node LTS, pnpm, Zod, SQLite and local MCP SDK; media tools FFmpeg/ffprobe and Sharp/ImageMagick where appropriate. Pin versions after P0 compatibility checks.
+```mermaid
+flowchart TD
+  W[Writer inbound adapter] --> APP[Application: use cases and ports]
+  A[Assets inbound adapter] --> APP
+  E[Editor inbound adapter] --> APP
+  I[Infrastructure: port implementations] --> APP
+  APP --> D[Domain: entities and rules]
+  I --> D
+```
+
+Arrows represent source dependencies, not the direction of a runtime call.
+Application cannot depend on infrastructure, providers or plugins.
+
+- `packages/domain`: pure profile, capability, and route rules.
+- `packages/application`: project and route use cases, repository and provider-capability ports. Contracts start here and in Domain; boundary DTO/serialization adapters will be added when host schema is verified.
+- `packages/infrastructure`: injected in-memory repository and static fixture capabilities. Future subpackages/adapters implement SQLite, workspace/journal/hash, provider registry, browser, MCP connectors, FFmpeg/ffprobe and image finishing without reversing dependencies.
+- `plugins/writer`, `plugins/assets`, `plugins/editor`: independent host-agnostic inbound facades. Actual manifests, MCP servers and composition roots are to be implemented and tested per host.
+- `tests`: local unit and synthetic integration/ports tests. Live provider evaluation is separate.
+
+Target baseline: TypeScript, Bun 1.5.0 runtime/package manager/test runner ([ADR-0002](adr/0002-bun-runtime-and-rename.md); native validation pending); future runtime adapters may adopt
+Zod, SQLite, MCP SDK, Playwright, FFmpeg/ffprobe and Sharp/ImageMagick after
+compatibility and dependency review. See [ADR-0001](adr/0001-clean-architecture.md)
+and [P0 evidence](P0_FOUNDATION_EVIDENCE.md).
 
 ## Key decisions
 - Writer can operate natively on host or route to another text provider; native host actions must be orchestrated by host, not fabricated by MCP.

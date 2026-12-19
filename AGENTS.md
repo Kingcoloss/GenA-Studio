@@ -1,6 +1,6 @@
-# ShortMediaStudio — engineering instructions
+# GenA Studio — engineering instructions
 
-Scope: this repository. This is a proposed baseline, pending owner approval. Derives from product SRS/design v4.1. The product is three independent host plugins (Writer, Assets, Editor) with shared local packages; do not build a standalone app. Do not treat proposed MCP/host/provider support as verified.
+Scope: this repository. The ISO engineering baseline was approved by the owner and merged through PR #1. Clean Architecture is the owner-selected project base; P0 remains under review. The owner selected Bun as runtime and package manager and GenA Studio as the product name (ADR-0002). Derives from product SRS/design v4.1. The product is three independent host plugins (Writer, Assets, Editor) with shared local packages; do not build a standalone app. Do not treat proposed MCP/host/provider support as verified.
 
 ## Required development cycle (ISO-aligned)
 1. Start from an approved issue identifying SRS requirement IDs, scope, risks, acceptance criteria and test approach. Clarify or record any assumption before changing scope.
@@ -12,7 +12,9 @@ Scope: this repository. This is a proposed baseline, pending owner approval. Der
 7. Never claim ISO conformity or certification merely from these files. The standards, risk treatment and acceptance criteria must be reviewed for the actual organization/project scope.
 
 ## Technical ground rules
-- Node LTS / TypeScript / validated contracts, SQLite local state, testable provider adapters, Playwright for user-owned browser profiles, FFmpeg/ffprobe for deterministic media processing.
+- Enforce Clean Architecture (ADR-0001): Domain has no framework/I/O dependencies; Application depends only on Domain and owns outbound ports; Infrastructure implements ports; each Writer/Assets/Editor inbound adapter depends only on Application/Domain. Compose adapters at an outer composition root; no cross-plugin imports.
+- Run `bun run verify` to verify six package dependency boundaries, baseline consistency and the local test suite. The checker is a declared/literal-import guard, not a full AST security scanner. Bun lockfile, native Bun runtime/strict typecheck evidence, CI and live provider checks must be validated before claiming production readiness.
+- Bun 1.5.0 / TypeScript / validated contracts, SQLite local state, testable provider adapters, Playwright for user-owned browser profiles, FFmpeg/ffprobe for deterministic media processing.
 - Capabilities: HOST_NATIVE, MCP, PLAYWRIGHT, LOCAL_TOOL, MANUAL_IMPORT. Probe actual host/provider; do not invent integrations.
 - Revisions immutable after approval. Stable project/episode/scene IDs, manifests, verified hashes, atomic staging, leases and job ledger. Unknown external submission must be reconciled, not blindly retried.
 - Browser profiles (including cookies, local storage) and API credentials are private local secrets outside workspace, never repository fixtures. No real account or generated media in public Git. Use synthetic fixtures.
@@ -20,4 +22,4 @@ Scope: this repository. This is a proposed baseline, pending owner approval. Der
 - Use path containment and argument arrays (no arbitrary model-controlled shell); validate media and external content; protect backups; least privilege. Explicit review of any third-party dependency/provider update.
 - Windows/macOS and x64/ARM64 are targets, not supported claims until individually tested. No assumption CapCut can import arbitrary timeline JSON or private draft formats.
 
-Read docs/engineering/PROJECT_PLAN.md, QUALITY_PLAN.md, SECURITY_PLAN.md, TRACEABILITY.md and RELEASE_CHECKLIST.md before work. Run python3 scripts/check_baseline.py for document consistency; this is not product CI or certification.
+Read docs/engineering/PROJECT_PLAN.md, QUALITY_PLAN.md, SECURITY_PLAN.md, TRACEABILITY.md and RELEASE_CHECKLIST.md before work. Run `bun run check:baseline` for document consistency; this is not product CI or certification.

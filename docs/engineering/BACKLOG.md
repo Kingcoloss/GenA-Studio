@@ -3,9 +3,12 @@ This is a planning artifact, not evidence of completed work.
 
 ## EPIC-P0 — compatibility and first reproducible development environment
 - [ ] Confirm supported AI host extension schema and MCP runtime (actual docs + local smoke test).
-- [ ] Establish pnpm/Node LTS monorepo skeleton and three entrypoints, no standalone UI.
-- [ ] Probe FFmpeg/ffprobe, Playwright, Node and SQLite on available target OS/arch.
-- [ ] Create synthetic project workspace shared by three plugins; validate schema and portability.
+- [x] Establish the Clean Architecture skeleton, three host-agnostic inbound adapters and a dependency check; no standalone UI.
+- [ ] Validate migration to Bun 1.5.0 (ADR-0002): native install, generate/review `bun.lock`, frozen install, strict typecheck and native tests.
+- [ ] Validate Bun strict typecheck and reviewed tooling/types as needed; verify host-specific composition roots and registration.
+- [ ] Probe FFmpeg/ffprobe, Playwright, Bun and SQLite on available target OS/arch.
+- [x] Validate a synthetic in-memory project profile shared by three independent inbound adapters; no persistent workspace yet.
+- [ ] Implement durable, safe local project workspace and verify portability.
 - [ ] Establish unit/contract/integration test runner, secret/dependency scan, branch review/CI checks.
 - [ ] Record compatibility matrix, decisions, command outputs, blockers, acceptance approval.
 

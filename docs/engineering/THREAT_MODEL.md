@@ -1,0 +1,27 @@
+# Threat model / scoped control applicability (P0 Foundation)
+
+Draft; owner to approve. No actual external provider action or private data tested.
+
+Host/model (untrusted inputs) -> plugin read-only tool boundary -> Application
+ports -> Domain -> injected fixture Infrastructure. Future external boundary:
+private workspace -> explicitly approved transfer -> provider -> untrusted output ->
+quarantine/verify -> immutable artifact -> Editor; credentials stay in platform
+secure storage or private browser profile, never in tool arguments or model context.
+
+| Threat / risk | Present control and evidence | Residual / future gate |
+|---|---|---|
+| R-01 credential disclosure | exclusions, tracked-tree heuristic scan, no auth adapter | dedicated OS-private profile and rotation/restore drill (P2) |
+| R-02 duplicate paid submit | no submission exposed | durable ledger, cap, reserve/settle, reconcile unknown (P1/P2) |
+| R-03/R-15 injection/confused deputy | exact own object keys, no getter evaluation, explicit read-only tool dispatch and per-plugin allowlist | authenticated host identity, scoped approval/egress, MCP negotiation and tests |
+| R-04/R-06 provider/platform changes | static fixtures only; explicit deny unsupported | capability matrix with version/OS/arch and authorized live pilot |
+| R-05/R-09 corruption | atomic fixture insert, frozen profiles | SQLite/crash/reopen, hash/backup/restore |
+| R-07/R-13 supply chain | dependency boundary guard, workspace-only SBOM, pinned CI actions | native lock, SCA/history scan, complete licenses, verified provenance |
+| R-11 unchecked merge | PR/quality gate workflow proposal | verify branch rules & native checks, owner review |
+| R-14 data/voice rights | no upload or voice operations | owner record of asset origin, allowed use, retention and voice approval before transfer |
+| R-16 vulnerability reporting | SECURITY.md and response policy | owner enable/report channel, tabletop exercise and evidence |
+
+Use trust boundaries and least privilege; content cannot select an arbitrary tool,
+shell command, URL, path or spend. Data outside this diagram is untrusted and may
+not be repurposed as instructions. Never log raw payload or provider response.
+For all risks actual residual is TBD; no treatment closure from absence of a feature
+unless that feature is explicitly outside the signed-off release scope.

@@ -1,0 +1,11 @@
+{
+  "name": "@gena-studio/assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@gena-studio/domain": "workspace:*",
+    "@gena-studio/application": "workspace:*"
+  }
+}

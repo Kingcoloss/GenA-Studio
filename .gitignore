@@ -3,7 +3,7 @@ node_modules/
 dist/
 build/
 coverage/
-.pnpm-store/
+.bun/
 *.tsbuildinfo
 __pycache__/
 .pytest_cache/

@@ -1,0 +1,14 @@
+{
+  "name": "@gena-studio/foundation-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@gena-studio/domain": "workspace:*",
+    "@gena-studio/application": "workspace:*",
+    "@gena-studio/infrastructure": "workspace:*",
+    "@gena-studio/writer": "workspace:*",
+    "@gena-studio/assets": "workspace:*",
+    "@gena-studio/editor": "workspace:*"
+  }
+}

@@ -1,4 +1,4 @@
-# Contributing to ShortMediaStudio
+# Contributing to GenA Studio
 
 This repository hosts source code for the Writer, Assets and Editor plugins and their shared local core. See [project plan](docs/engineering/PROJECT_PLAN.md) and [architecture](docs/engineering/ARCHITECTURE.md).
 
