@@ -1,0 +1,23 @@
+# ShortMediaStudio — engineering instructions
+
+Scope: this repository. This is a proposed baseline, pending owner approval. Derives from product SRS/design v4.1. The product is three independent host plugins (Writer, Assets, Editor) with shared local packages; do not build a standalone app. Do not treat proposed MCP/host/provider support as verified.
+
+## Required development cycle (ISO-aligned)
+1. Start from an approved issue identifying SRS requirement IDs, scope, risks, acceptance criteria and test approach. Clarify or record any assumption before changing scope.
+2. Branch from main. Use descriptive commits and a pull request. Never force-push, commit straight to main, or merge your own work without designated owner review.
+3. Update traceability and applicable architecture decisions, threat model and risk register whenever behavior or trust boundaries change.
+4. Write tests before/with code (unit, contract, integration, regression). Record the exact commands, versions, results and limitations. Mock results are not external acceptance evidence.
+5. Inspect diff for secrets, data exposures, dependency vulnerabilities, unsafe paths, external submissions, cost and compatibility. Run applicable checks. Block release for failed acceptance criteria or unresolved unacceptable risk.
+6. Obtain approval; record baseline/revision and release evidence. Record defects and corrective actions, verify their effectiveness. Maintain rollback/recovery instructions.
+7. Never claim ISO conformity or certification merely from these files. The standards, risk treatment and acceptance criteria must be reviewed for the actual organization/project scope.
+
+## Technical ground rules
+- Node LTS / TypeScript / validated contracts, SQLite local state, testable provider adapters, Playwright for user-owned browser profiles, FFmpeg/ffprobe for deterministic media processing.
+- Capabilities: HOST_NATIVE, MCP, PLAYWRIGHT, LOCAL_TOOL, MANUAL_IMPORT. Probe actual host/provider; do not invent integrations.
+- Revisions immutable after approval. Stable project/episode/scene IDs, manifests, verified hashes, atomic staging, leases and job ledger. Unknown external submission must be reconciled, not blindly retried.
+- Browser profiles (including cookies, local storage) and API credentials are private local secrets outside workspace, never repository fixtures. No real account or generated media in public Git. Use synthetic fixtures.
+- Never auto-buy credits, silently switch to a paid route, bypass authentication challenges, auto-publish, or upload local data beyond explicit approval. No credentials in model context, logs or exported ZIP.
+- Use path containment and argument arrays (no arbitrary model-controlled shell); validate media and external content; protect backups; least privilege. Explicit review of any third-party dependency/provider update.
+- Windows/macOS and x64/ARM64 are targets, not supported claims until individually tested. No assumption CapCut can import arbitrary timeline JSON or private draft formats.
+
+Read docs/engineering/PROJECT_PLAN.md, QUALITY_PLAN.md, SECURITY_PLAN.md, TRACEABILITY.md and RELEASE_CHECKLIST.md before work. Run python3 scripts/check_baseline.py for document consistency; this is not product CI or certification.
