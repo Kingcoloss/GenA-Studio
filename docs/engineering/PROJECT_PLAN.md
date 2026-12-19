@@ -64,3 +64,6 @@ Main holds reviewed baseline. Requirement/design revisions, package versions, to
 
 ## Creator UX and production gates
 See [Creator Experience](CREATOR_EXPERIENCE.md) and ADR-0003. G1–G6 are production approvals, not project implementation milestones P0–P4. Each milestone delivers usable guided workflows for the features it enables. All new acceptance criteria remain pending; the v1.1 historical risk and compliance report is not re-scored by this design-only change.
+
+### v4.2.1 risk gate refinement
+Before design merge follow PREMERGE_RISK_TREATMENT.md. All owner-approved direction preserved, 57 requirement IDs unchanged. No runtime or paid actions now. Approve exact candidate and design-only scope; for implementation, no high/critical exposure before actual required treatment evidence.

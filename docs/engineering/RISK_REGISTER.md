@@ -45,3 +45,6 @@ See THREAT_MODEL.md and ENGINEERING_STANDARDS.md.
 | R-19 host review UI not accessible or supported | 3x3=9 | ordered text/file fallback, plain-language status and recovery, host-specific testing | usability and compatibility evidence / QA |
 | R-20 paid preview or unnecessary regeneration | 4x4=16 | disclose preview cost, scoped permission and reserve budget, selective retry/reconcile | cost and rejection fixtures / Assets |
 Residual risk unassessed; no treatment claimed complete.
+
+## Pre-merge remediation v4.2.1
+All 20 inherent ratings retained. RISK_TREATMENT_PLAN.json tracks owner role, gate, block, requirement and evidence per risk. PREMERGE_RISK_TREATMENT.md closes design-spec gaps F-01–F-05; runtime treatments remain pending and residual TBD/not accepted. F-06 exact head/required CI and human owner approval is a separate merge blocker; design-only merge does not close residual risk.

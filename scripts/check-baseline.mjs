@@ -1,6 +1,7 @@
 /** Equivalent engineering-baseline consistency guard; run with Bun. */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { verifyRiskControls } from "./check-risk-controls.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -12,6 +13,7 @@ const required = [
   "docs/engineering/SECURITY_PLAN.md", "docs/engineering/RISK_REGISTER.md",
   "docs/engineering/TRACEABILITY.md", "docs/engineering/RELEASE_CHECKLIST.md",
   "docs/engineering/BACKLOG.md", "docs/engineering/ENGINEERING_STANDARDS.md",
+  "docs/engineering/PREMERGE_RISK_TREATMENT.md", "docs/engineering/RISK_TREATMENT_PLAN.json", "scripts/check-risk-controls.mjs",
   "docs/engineering/CREATOR_EXPERIENCE.md", "docs/engineering/adr/0003-creator-workflow-storyboard.md",
   "docs/engineering/THREAT_MODEL.md", "docs/engineering/FOUNDATION_REVIEW.md", "SECURITY.md",
   "contracts/v1/tools.json", ".github/workflows/foundation.yml"
@@ -38,6 +40,7 @@ if (exists(plan)) {
     if (!content.includes(ref)) errors.push("Missing standards baseline: " + ref);
   }
 }
+try { verifyRiskControls(root, unique); } catch (e) { errors.push(String(e.message ?? e)); }
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;

@@ -1,5 +1,5 @@
 # Requirements traceability — public-safe summary
-Source baseline: SRS v4.2, System Design v4.2 (2026-12-19). The authoritative private documents are retained by the owner; this is a sanitized summary preserving IDs and priorities. M=must, S=should, C=could. Gate indicates planned earliest verification; "Pending" means not implemented, tested or approved. Link actual evidence by exact commit and run ID after verification.
+Source baseline: SRS v4.2.1, System Design v4.2.1 (2026-12-19). The authoritative private documents are retained by the owner; this is a sanitized summary preserving IDs and priorities. M=must, S=should, C=could. Gate indicates planned earliest verification; "Pending" means not implemented, tested or approved. Link actual evidence by exact commit and run ID after verification.
 
 | ID | Priority | Requirement summary | Gate | Acceptance evidence planned | Status |
 |---|---|---|---|---|---|
@@ -65,3 +65,5 @@ NFR priority M here is a proposed engineering planning convention because the so
 
 ## Supplementary fixture evidence
 See FOUNDATION_REVIEW.md for F-01–F-07 test mapping and gaps. The 57 statuses remain Pending until complete acceptance evidence and owner review.
+
+v4.2.1 risk refinement: existing 57 IDs unchanged, all Pending. PREMERGE_RISK_TREATMENT.md and RISK_TREATMENT_PLAN.json map 20 risks to existing requirement IDs, required evidence and fail-closed exposure gates. Design guard and synthetic example decisions are not feature acceptance.

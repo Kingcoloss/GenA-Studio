@@ -31,3 +31,5 @@ Issue -> requirement -> change/ADR -> commit/PR -> test run or manual validation
 
 ## Creator usability and continuity (issue #4)
 Proposed acceptance: at least 4 of 5 representative non-technical creators complete the six-scene workflow without technical instructions; include a rejected panel and resume, measure task success/time/blockers, obtain feedback and retest. Test Thai status and ordered text fallback; verify no silent approvals, no unnecessary regenerations and exact actual counts. Human reviews faces, wardrobe, props, setting and scene continuity; automated flags are advisory. These targets are not evidence of conformity or achieved metrics.
+
+v4.2.1: F-03–F-05 in PREMERGE_RISK_TREATMENT.md specify exact selective repair, independent 9:16 media, selected WCAG 2.2 accessibility tests and 5-creator protocol. 4/5 target is not measured; no unsafe action or skipped gate counts as successful. Actual host and fallback proof required.

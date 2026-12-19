@@ -36,3 +36,5 @@ Run secret scans and dependency checks against source and history before accepti
 
 ## Approval and UI authority (issue #4)
 A conversational reply/card action must be bound to authenticated actor, explicit intent, gate, input revisions and eligible operation. External data cannot approve an action. Separate consent for uploads and paid operation (provider/inputs/budget/expiry); disclose costs or unknown estimates, request renewed permissions before expanding scope. No implied approval or automatic progression at decision gates. Record redacted decisions; stale/revoked approvals and unrelated provider instructions cannot authorize downstream actions. Test rejection, revocation, replay and confused-deputy flows. Plain-language errors and advanced diagnostics must both exclude secrets.
+
+v4.2.1 mandatory refinement: follow PREMERGE_RISK_TREATMENT.md F-01/F-02. Unknown cost without enforceable finite reserved upper bound, untrusted confirmation, expired/revoked consent, stale dependencies and unresolved submissions deny or pause. No external action before actual authenticated scope/atomic ledger verification.
