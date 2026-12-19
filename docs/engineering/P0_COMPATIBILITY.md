@@ -15,7 +15,7 @@ PR is required; the requirements and risk treatment plan remain pending.
 | Media | FFmpeg + ffprobe | Safe version discovery; optional explicit synthetic H.264 360 x 640 / 30fps test. No CapCut integration, timeline or editing claim. |
 | Playwright | Package discovery only | No browser launch, installation, cookie profile, authentication, upload or provider calls. |
 | Host-native | ChatGPT / Codex / other AI hosts | Actual local host registration, tool exposure and account eligibility pending. |
-| OS architecture | Windows x64/ARM64; macOS Apple Silicon; Linux CI | Linux runner only in this PR; creator OS and primary host confirmation pending. Do not claim cross-platform support. |
+| OS architecture | Windows x64/ARM64; macOS Apple Silicon; Linux CI | Linux runner only in this PR; creator selected macOS ARM64 and ChatGPT Desktop; actual validation pending. Do not claim cross-platform support. |
 
 ## Protocol and host decision
 
@@ -69,9 +69,20 @@ transport or host trust decision is delegated to this fixture. Temporary SQLite 
 sidecars may be created by SQLite even in read-only access; never use real user data.
 Crash cleanup is not guaranteed; only synthetic data is present.
 
-Next: confirm actual creator OS and host, install/test official SDK using reviewed
+Next: execute the macOS ARM64 + ChatGPT Desktop pilot (see P0_MACOS_HOST_PILOT.md), install/test official SDK using reviewed
 dependency evidence, verify local registration with an actual host, then test
 production transactional state and recovery and G1–G6 approval enforcement.
 Playwright browser capability and CapCut handoff require explicit separate real
 tests; real login and paid/external routing require owner action/consent. Keep
 F01–F05 and requirement traceability open and do not claim ISO certification.
+
+
+## Issue #8 — desktop host pilot preparation
+PR #7 was merged at fbaa295c5386544b652e1d507cd20517744b2a15. The owner selected
+macOS ARM64 with ChatGPT Desktop. Explicit --host-fixture mode self-seeds and
+tears down a private synthetic database for each local process; configuration
+values are printed, not installed. Regression tests exercise the same invocation
+and normal EOF cleanup. Native CI is Linux evidence only. The actual host may
+not support the intentionally limited protocol subset: record any incompatibility
+and use a reviewed official SDK follow-up, not a wider authority or production
+fixture. See P0_MACOS_HOST_PILOT.md for manual acceptance.

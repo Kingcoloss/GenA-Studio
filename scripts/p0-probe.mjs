@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
+import { mkdtempSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeFixture, openFixture, PROFILE, ROUTES } from "./p0-fixture-data.mjs";
 
@@ -15,9 +16,9 @@ const init = (version, id = 2) => request(id, "initialize", { protocolVersion: v
 const ready = { jsonrpc: "2.0", method: "notifications/initialized" };
 const call = (id, name, args) => request(id, "tools/call", { name, arguments: args });
 const encode = lines => lines.map(v => typeof v === "string" ? v : JSON.stringify(v)).join("\n") + "\n";
-function run(plugin, dir, lines) {
-  const result = spawnSync(process.execPath, [server, plugin, dir], { input: encode(lines),
-    encoding: "utf8", env, timeout: 10_000, maxBuffer: 128 * 1024, windowsHide: true });
+function run(plugin, dir, lines, childEnv = env, extra = []) {
+  const result = spawnSync(process.execPath, [server, plugin, dir, ...extra], { input: encode(lines),
+    encoding: "utf8", env: childEnv, timeout: 10_000, maxBuffer: 128 * 1024, windowsHide: true });
   assert.ifError(result.error);
   return { ...result, messages: result.stdout.trim() ? result.stdout.trim().split("\n").map(JSON.parse) : [] };
 }
@@ -79,6 +80,45 @@ try {
     assert.equal(incompatible.messages[0].error.code, -32602);
     console.log("PASS:", plugin, "legacy stdio discovery, synthetic SQLite reopen and negative cases");
   }
+  // Exercise the exact configuration the creator will paste into the desktop host.
+  const pilotTmp = mkdtempSync(join(fixture.dir, "desktop-test-"));
+  const pilotEnv = { ...env, TMPDIR: pilotTmp, TMP: pilotTmp, TEMP: pilotTmp };
+  for (const [plugin, route] of Object.entries(ROUTES)) {
+    const launched = run(plugin, "--host-fixture", [init("2025-11-25"), ready,
+      request(3, "tools/list"), call(4, "inspect_project", { id: PROFILE.id }),
+      call(5, "check_route", route), call(6, "inspect_project", { id: "unlisted" })], pilotEnv);
+    assert.equal(launched.status, 0);
+    assert.equal(launched.stderr, "");
+    assert.equal(launched.messages.length, 5);
+    assert.deepEqual(launched.messages[1].result.tools.map(t => t.name), ["inspect_project", "check_route"]);
+    assert.deepEqual(launched.messages[2].result.structuredContent, PROFILE);
+    assert.deepEqual(launched.messages[3].result.structuredContent, route);
+    assert.equal(launched.messages[4].result.isError, true);
+    assert.deepEqual(readdirSync(pilotTmp), [], "Host synthetic temp must be removed after EOF.");
+    console.log("PASS:", plugin, "self-seeding desktop launcher and EOF cleanup");
+  }
+  const badHost = run("not-a-plugin", "--host-fixture", [], pilotEnv);
+  assert.equal(badHost.status, 1);
+  const badArgs = run("writer", "--host-fixture", [], pilotEnv, ["unexpected"]);
+  assert.equal(badArgs.status, 1);
+  assert.deepEqual(readdirSync(pilotTmp), []);
+  const configPath = fileURLToPath(new URL("./p0-desktop-config.mjs", import.meta.url));
+  const configRun = spawnSync(process.execPath, [configPath], { encoding: "utf8", env, timeout: 10_000, maxBuffer: 64 * 1024 });
+  assert.ifError(configRun.error);
+  assert.equal(configRun.status, 0);
+  assert.equal(configRun.stderr, "");
+  const config = JSON.parse(configRun.stdout);
+  assert.equal(config.runtime, Bun.version);
+  assert.equal(config.platform, process.platform);
+  assert.equal(config.architecture, process.arch);
+  assert.deepEqual(Object.keys(config.servers), Object.keys(ROUTES).map(plugin => "gena-p0-" + plugin));
+  for (const [plugin, entry] of Object.entries(config.servers)) {
+    assert.equal(entry.command, process.execPath);
+    assert.deepEqual(entry.args, [server, plugin.slice("gena-p0-".length), "--host-fixture"]);
+    assert.equal(entry.type, "stdio");
+    assert.deepEqual(Object.keys(entry).sort(), ["args", "command", "type"]);
+  }
+  console.log("PASS: desktop config values only (no configuration write or host registration)");
   const tooLong = run("writer", fixture.dir, ["x".repeat(16 * 1024 + 1)]);
   assert.equal(tooLong.status, 1);
   assert.equal(tooLong.messages[0].error.code, -32600);
