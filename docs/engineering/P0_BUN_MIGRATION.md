@@ -33,7 +33,7 @@ On an actual Bun 1.5.0 development environment:
 1. Confirm `bun --version` matches the target.
 2. `bun install --ignore-scripts`; review and commit real `bun.lock`.
 3. `bun install --frozen-lockfile --ignore-scripts`.
-4. `bun run check` (architecture, baseline, typecheck, native tests).
+4. `bun run verify` (architecture, baseline, typecheck, native tests).
 5. Record output and complete required platform/provider checks separately.
 6. Reassess R-06 and R-07, obtain owner review before merging.
 

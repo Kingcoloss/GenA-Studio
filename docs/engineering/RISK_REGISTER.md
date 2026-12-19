@@ -23,3 +23,16 @@ R-06/R-07 remain open. The target toolchain changed to Bun 1.5.0. Runtime
 availability, generated lockfile, strict typecheck and Bun-native tests are
 mandatory before acceptance; verify each OS/architecture, host and provider SDK.
 No inherited Node/pnpm evidence is a Bun compatibility claim.
+
+## Standards remediation extension (PR #3)
+| Risk | Inherent | Treatment | Owner / gate |
+|---|---|---|---|
+| R-11 unchecked merge | 4x4=16 | pinned CI, mandatory status, PR review, no force/deletion | Repo admin / merge |
+| R-12 Bun lock/build unavailable | 5x4=20 | native pinned runtime, actual committed bun.lock, frozen install/check/test | Developer / merge |
+| R-13 component licenses/provenance absent | 3x4=12 | workspace SBOM and hashes, external dependency review/verified provenance | Developer / release |
+| R-14 content/voice rights unclear | 3x4=12 | record permissions and intended use; owner approval before upload | Owner / P2 |
+| R-15 unversioned MCP/confused authority | 4x4=16 | exact schemas, fail-closed local dispatch, host negotiation/authorization | Architect / P0/P1 |
+| R-16 vulnerability intake absent | 3x3=9 | SECURITY.md, private channel, response exercise | Security owner / release |
+
+Inherent ratings unchanged; residual TBD until respective evidence and owner sign-off.
+See THREAT_MODEL.md and ENGINEERING_STANDARDS.md.

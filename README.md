@@ -22,7 +22,7 @@ Run from a checkout with Bun 1.5.0 installed:
 ```sh
 bun --version
 bun install --ignore-scripts
-bun run check
+bun run verify
 ```
 
 The first native Bun installation must generate and review `bun.lock`; commit

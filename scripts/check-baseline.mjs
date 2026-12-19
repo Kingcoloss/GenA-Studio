@@ -11,7 +11,9 @@ const required = [
   "docs/engineering/ARCHITECTURE.md", "docs/engineering/QUALITY_PLAN.md",
   "docs/engineering/SECURITY_PLAN.md", "docs/engineering/RISK_REGISTER.md",
   "docs/engineering/TRACEABILITY.md", "docs/engineering/RELEASE_CHECKLIST.md",
-  "docs/engineering/BACKLOG.md"
+  "docs/engineering/BACKLOG.md", "docs/engineering/ENGINEERING_STANDARDS.md",
+  "docs/engineering/THREAT_MODEL.md", "docs/engineering/FOUNDATION_REVIEW.md", "SECURITY.md",
+  "contracts/v1/tools.json", ".github/workflows/foundation.yml"
 ];
 const exists = name => existsSync(path.join(root, name)) && statSync(path.join(root, name)).isFile();
 const expected = new Set(Object.entries({ CORE: 10, WRI: 9, AST: 9, EDT: 10, NFR: 10 })

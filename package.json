@@ -12,7 +12,10 @@
     "check:architecture": "bun scripts/check-architecture.mjs",
     "check:baseline": "bun scripts/check-baseline.mjs",
     "check:types": "bun check",
-    "check": "bun run check:architecture && bun run check:baseline && bun run check:types && bun test ./tests"
+    "check:security": "bun scripts/check-security.mjs --tracked",
+    "check:contracts": "bun scripts/check-contracts.mjs",
+    "sbom": "bun scripts/sbom.mjs",
+    "verify": "bun run check:architecture && bun run check:baseline && bun run check:contracts && bun run check:security && bun run check:types && bun test ./tests"
   },
   "workspaces": [
     "packages/*",

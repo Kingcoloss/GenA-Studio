@@ -38,9 +38,22 @@ export interface RouteRequest {
   readonly providerId: string;
 }
 
-function record(value: unknown): Record<string, unknown> {
-  return value !== null && typeof value === "object"
-    ? value as Record<string, unknown> : {};
+/** Only exact, own JSON data properties; reject prototype, getters, arrays, extras. */
+function record(value: unknown, keys: readonly string[], code: DomainErrorCode): Record<string, unknown> {
+  if (value === null || typeof value !== "object" || Array.isArray(value)
+    || (Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null)) {
+    throw new DomainError(code, "Invalid object.");
+  }
+  const descriptors = Object.getOwnPropertyDescriptors(value);
+  const own = Reflect.ownKeys(descriptors);
+  if (own.length !== keys.length || own.some(k => typeof k !== "string" || !keys.includes(k))
+    || keys.some(k => !Object.hasOwn(descriptors, k) || !Object.hasOwn(descriptors[k]!, "value")
+      || !descriptors[k]!.enumerable)) {
+    throw new DomainError(code, "Invalid object fields.");
+  }
+  const result: Record<string, unknown> = Object.create(null);
+  for (const key of keys) result[key] = descriptors[key]!.value;
+  return result;
 }
 
 function identifier(value: unknown): value is string {
@@ -58,7 +71,7 @@ export function parseProjectId(value: unknown): string {
 }
 
 export function createProjectProfile(input: unknown): ProjectProfile {
-  const v = record(input);
+  const v = record(input, ["id", "episodeCount", "scenesPerEpisode", "maxEpisodeSeconds", "aspectRatio"], "INVALID_PROJECT");
   const id = parseProjectId(v.id);
   if (!boundedInteger(v.episodeCount, 1, 100)
     || !boundedInteger(v.scenesPerEpisode, 1, 1000)
@@ -73,7 +86,7 @@ export function createProjectProfile(input: unknown): ProjectProfile {
 }
 
 export function parseRouteRequest(input: unknown): RouteRequest {
-  const v = record(input);
+  const v = record(input, ["capability", "kind", "providerId"], "INVALID_ROUTE");
   const capability = CAPABILITIES.find(c => c === v.capability);
   const kind = ROUTE_KINDS.find(k => k === v.kind);
   if (capability === undefined || kind === undefined || !identifier(v.providerId)) {

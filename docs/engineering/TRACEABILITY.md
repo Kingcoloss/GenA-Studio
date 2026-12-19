@@ -53,3 +53,6 @@ Source baseline: SRS v4.1, System Design v4.1 (2026-12-19). The authoritative pr
 | NFR-10 | M | Performance baseline | P4 | Fixture timings, p50/p95 and manual time | Pending |
 
 NFR priority M here is a proposed engineering planning convention because the source SRS lists nonfunctional criteria without a priority column. Owner to confirm; no SRS revision has been approved by this summary.
+
+## Supplementary fixture evidence
+See FOUNDATION_REVIEW.md for F-01–F-07 test mapping and gaps. The existing 48 statuses remain Pending until complete acceptance evidence and owner review.

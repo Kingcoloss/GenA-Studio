@@ -1,0 +1,53 @@
+name: Foundation quality
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    name: Foundation / Bun 1.5.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
+        with:
+          bun-version: '1.5.0'
+      - name: Verify runtime version
+        shell: bash
+        run: test "$(bun --version)" = '1.5.0'
+      - name: Generate recovery lock when absent
+        id: lock
+        shell: bash
+        run: |
+          if test -f bun.lock; then
+            echo 'committed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'committed=false' >> "$GITHUB_OUTPUT"
+            bun install --lockfile-only --ignore-scripts
+          fi
+      - name: Frozen install
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Verify foundation
+        run: bun run verify
+      - name: Generate workspace SBOM and checksums
+        run: |
+          mkdir -p /tmp/gena-evidence
+          bun scripts/sbom.mjs > /tmp/gena-evidence/sbom.cdx.json
+          cp bun.lock /tmp/gena-evidence/
+          cd /tmp/gena-evidence
+          sha256sum bun.lock sbom.cdx.json > SHA256SUMS
+      - name: Upload non-sensitive evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: foundation-evidence
+          path: /tmp/gena-evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Require committed native lock
+        shell: bash
+        run: git ls-files --error-unmatch bun.lock && git diff --exit-code -- bun.lock

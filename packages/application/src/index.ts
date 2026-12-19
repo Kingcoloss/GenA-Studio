@@ -16,7 +16,7 @@ export interface ProviderCapabilityPort {
 }
 
 export type ApplicationErrorCode =
-  "PROJECT_EXISTS" | "PROJECT_NOT_FOUND" | "UNSUPPORTED_CAPABILITY";
+  "PROJECT_EXISTS" | "PROJECT_NOT_FOUND" | "UNSUPPORTED_CAPABILITY" | "INVALID_TOOL_INPUT";
 
 export class ApplicationError extends Error {
   readonly code: ApplicationErrorCode;
@@ -37,7 +37,7 @@ export function createStudioServices(
   projects: ProjectRepository,
   providers: ProviderCapabilityPort
 ): StudioServices {
-  return {
+  return Object.freeze<StudioServices>({
     async createProject(input) {
       const project = createProjectProfile(input);
       if (!await projects.insert(project)) {
@@ -50,16 +50,16 @@ export function createStudioServices(
       if (project === undefined) {
         throw new ApplicationError("PROJECT_NOT_FOUND", "Project is unavailable.");
       }
-      return project;
+      return createProjectProfile(project);
     },
     async checkRoute(input) {
       const route = parseRouteRequest(input);
-      if (!await providers.supports(route)) {
+      if (await providers.supports(route) !== true) {
         throw new ApplicationError("UNSUPPORTED_CAPABILITY", "Requested route is not available.");
       }
       return route;
     }
-  };
+  });
 }
 
 /** Scope an inbound adapter to its operation set before invoking any port. */
@@ -67,11 +67,12 @@ export function scopeCapabilities(
   services: StudioServices,
   capabilities: readonly Capability[]
 ) {
+  const permitted = Object.freeze([...capabilities]);
   return Object.freeze({
     inspectProject: (id: unknown) => services.inspectProject(id),
     async checkRoute(input: unknown): Promise<RouteRequest> {
       const route = parseRouteRequest(input);
-      if (!capabilities.includes(route.capability)) {
+      if (!permitted.includes(route.capability)) {
         throw new ApplicationError("UNSUPPORTED_CAPABILITY", "Capability is outside this plugin.");
       }
       return services.checkRoute(route);

@@ -13,7 +13,7 @@ Scope: this repository. The ISO engineering baseline was approved by the owner a
 
 ## Technical ground rules
 - Enforce Clean Architecture (ADR-0001): Domain has no framework/I/O dependencies; Application depends only on Domain and owns outbound ports; Infrastructure implements ports; each Writer/Assets/Editor inbound adapter depends only on Application/Domain. Compose adapters at an outer composition root; no cross-plugin imports.
-- Run `bun run check` to verify six package dependency boundaries, baseline consistency and the local test suite. The checker is a declared/literal-import guard, not a full AST security scanner. Bun lockfile, native Bun runtime/strict typecheck evidence, CI and live provider checks must be validated before claiming production readiness.
+- Run `bun run verify` to verify six package dependency boundaries, baseline consistency and the local test suite. The checker is a declared/literal-import guard, not a full AST security scanner. Bun lockfile, native Bun runtime/strict typecheck evidence, CI and live provider checks must be validated before claiming production readiness.
 - Bun 1.5.0 / TypeScript / validated contracts, SQLite local state, testable provider adapters, Playwright for user-owned browser profiles, FFmpeg/ffprobe for deterministic media processing.
 - Capabilities: HOST_NATIVE, MCP, PLAYWRIGHT, LOCAL_TOOL, MANUAL_IMPORT. Probe actual host/provider; do not invent integrations.
 - Revisions immutable after approval. Stable project/episode/scene IDs, manifests, verified hashes, atomic staging, leases and job ledger. Unknown external submission must be reconciled, not blindly retried.
