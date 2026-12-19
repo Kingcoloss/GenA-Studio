@@ -42,3 +42,14 @@ route. Fixed synthetic data only; no cookie/API token, external upload or real
 workspace. It is not an authorized production server. Local malicious filesystem
 races, process crashes, OS isolation, real host authorization and safe durable data
 remain unverified. See P0_COMPATIBILITY.md; F01–F05 remain open.
+
+
+## Issue #8 — desktop launcher
+The operator explicitly registers fixed argv in a trusted local host; the values
+generator has no config-write authority. --host-fixture only makes its own
+synthetic temp DB and does not read a user-defined workspace or browser profile.
+No network listener, tunnel, credentials or new operations. Each host process
+serves the same canonical fixture, not a shared durable project. Normal EOF and
+catchable termination close and remove only the owned temp; crashes/forced kill
+may leave synthetic data. Tests cover EOF cleanup, invalid launch, printed config,
+and existing scoped dispatch. Actual host permissions and protocol remain open.

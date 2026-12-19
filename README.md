@@ -38,6 +38,10 @@ This is not an installable plugin or a real project workflow. No actual MCP host
 registration, production SQLite workspace, provider integrations, CapCut handoff
 or editing are verified. See the [P0 compatibility matrix](docs/engineering/P0_COMPATIBILITY.md).
 All production requirement and risk acceptance gates remain open.
+For the selected macOS ARM64 + ChatGPT Desktop setup see the
+[Desktop host pilot runbook](docs/engineering/P0_MACOS_HOST_PILOT.md).
+`bun run p0:desktop-config` prints local command and arguments only;
+it never changes the host configuration.
 
 ## Engineering
 

@@ -1,9 +1,9 @@
 // Deliberately limited legacy MCP 2025-11-25 development fixture; not a production server.
-// Run only from a trusted local launcher with a generated synthetic fixture path.
+// Run only from a trusted local launcher: a generated synthetic fixture path or --host-fixture.
 import { createStudioServices } from "../packages/application/src/index.ts";
 import { createReadOnlyToolDispatcher, READ_ONLY_TOOL_CONTRACTS } from "../packages/application/src/tool-contracts.ts";
 import { FixtureCapabilityRegistry } from "../packages/infrastructure/src/index.ts";
-import { openFixture, ROUTES } from "./p0-fixture-data.mjs";
+import { makeFixture, openFixture, ROUTES } from "./p0-fixture-data.mjs";
 
 const VERSION = "2025-11-25";
 const MAX_LINE = 16 * 1024;
@@ -15,13 +15,37 @@ const safeId = x => (typeof x === "string" && x.length <= 128) || Number.isSafeI
 const emit = msg => process.stdout.write(JSON.stringify({ jsonrpc: "2.0", ...msg }) + "\n");
 const error = (id, code, message) => emit({ id, error: { code, message } });
 const ok = (id, result) => emit({ id, result });
-let fixture;
+let fixture, owned;
+let cleaned = false;
+function cleanup() {
+  if (cleaned) return;
+  cleaned = true;
+  let failed = false;
+  try { fixture?.close(); } catch { failed = true; }
+  try { owned?.cleanup(); } catch { failed = true; }
+  if (failed) {
+    process.stderr.write("P0 fixture cleanup failed.\n");
+    process.exitCode = 1;
+  }
+}
 try {
   if (extra.length || !Object.hasOwn(ROUTES, plugin)) throw new Error("Unknown fixture plugin.");
-  fixture = openFixture(dir);
+  if (dir === "--host-fixture") {
+    if (Bun.version !== "1.5.0") throw new Error("Wrong runtime.");
+    // Each host-owned process seeds its own private synthetic fixture; no paths from tool calls.
+    owned = makeFixture();
+    if (owned.mode !== "wal") throw new Error("Unexpected journal mode.");
+  }
+  fixture = openFixture(owned?.dir ?? dir);
 } catch {
+  cleanup();
   process.stderr.write("P0 fixture startup rejected.\n");
   process.exit(1);
+}
+// Normal shutdown and common catchable host termination; SIGKILL or OS crash may
+// leave synthetic temp data. Do not delete anything outside the owned directory.
+if (owned) for (const [signal, code] of [["SIGTERM", 143], ["SIGINT", 130], ["SIGHUP", 129]]) {
+  process.once(signal, () => { cleanup(); process.exit(process.exitCode || code); });
 }
 const dispatcher = createReadOnlyToolDispatcher(createStudioServices(
   fixture.repository, new FixtureCapabilityRegistry(Object.values(ROUTES))
@@ -92,4 +116,4 @@ try {
     pending = Buffer.concat([pending, chunk.subarray(start)]);
   }
   if (pending.length && !process.exitCode) { error(null, -32700, "Incomplete frame."); process.exitCode = 1; }
-} finally { fixture.close(); }
+} finally { cleanup(); }
