@@ -30,3 +30,15 @@ unless that feature is explicitly outside the signed-off release scope.
 Host presentation and QC/provider output are untrusted projections, never approval authority. A creator's explicit scoped decision changes persisted gate state; the application validates actor, inputs/revisions, eligible transition, and separate external/paid consent. Reject stale/replayed approvals and model-supplied changes to scope. Master IDs and hashes must resolve to project files; untrusted storyboard/scene labels cannot select paths or arbitrary operations. R-17/18/19/20 require seed drift, renderer containment, replay, consent, fallbacks and selective retry tests. Actual residual risks remain TBD.
 
 v4.2.1 refinement: F-01/F-02/F-03 specify trusted decision boundary, separate scoped permission, bounded integer minor-unit reserve, replay, stale dependency and UNKNOWN_SUBMISSION reconciliation. Design scenarios in scripts/check-risk-controls.mjs are synthetic only; actual identity propagation, transactional outbox/ledger and provider behavior must be tested before exposure.
+
+
+## Issue #6 — development-only compatibility boundary
+The synthetic stdio fixture exposes exactly two read-only application tools and
+only fixed canonical records; unlisted capabilities and malformed/bounded input
+fail closed. Its SQLite file is created in a dedicated private temp directory and
+reopened with read-only access in separate processes. No model can set the launch
+path, subprocess command, environment, browser profile, network target or paid
+route. Fixed synthetic data only; no cookie/API token, external upload or real
+workspace. It is not an authorized production server. Local malicious filesystem
+races, process crashes, OS isolation, real host authorization and safe durable data
+remain unverified. See P0_COMPATIBILITY.md; F01–F05 remain open.
