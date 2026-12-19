@@ -48,3 +48,11 @@ Residual risk unassessed; no treatment claimed complete.
 
 ## Pre-merge remediation v4.2.1
 All 20 inherent ratings retained. RISK_TREATMENT_PLAN.json tracks owner role, gate, block, requirement and evidence per risk. PREMERGE_RISK_TREATMENT.md closes design-spec gaps F-01–F-05; runtime treatments remain pending and residual TBD/not accepted. F-06 exact head/required CI and human owner approval is a separate merge blocker; design-only merge does not close residual risk.
+
+
+### Issue #6 compatibility spike
+R-04/05/06/07/13/15 remain open; the synthetic, read-only, bounded stdio
+and temporary SQLite probe covers only fixture negative paths. It does not
+validate durable recovery, host registration, provider identity, browser profile,
+external submission reconciliation, costs or real editing. No residual risk
+accepted and no formal compliance claim. See P0_COMPATIBILITY.md.

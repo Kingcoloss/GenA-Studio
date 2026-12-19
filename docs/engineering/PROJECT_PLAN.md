@@ -1,6 +1,6 @@
 # Project management and implementation plan
-Baseline proposal: v4.2-ISO. Status: change proposal; Foundation remediation merged, no full milestone gate passed.
-Updated: 2026-12-19. Approval owner: repository owner; product direction approved (issue #4), baseline PR review pending.
+Baseline: v4.2.1-ISO design merged in PR #5. Foundation remediation merged; no full milestone gate passed.
+Updated: 2026-12-19. Approval owner: repository owner; product direction approved (issue #4); separate issue #6 compatibility spike pending review.
 
 ## Objective and scope
 GenA Studio (formerly ShortMediaStudio) will deliver independently installable host plugins Writer, Assets and Editor using versioned shared contracts and local workspace; no standalone application or new cloud service. A creator can complete one episode, switch providers, recover interrupted jobs without duplicate spend, and export a verified cut plus an editable handoff.

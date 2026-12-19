@@ -21,19 +21,23 @@ Run from a checkout with Bun 1.5.0 installed:
 
 ```sh
 bun --version
-bun install --ignore-scripts
+bun install --frozen-lockfile --ignore-scripts
 bun run verify
 ```
 
-The first native Bun installation must generate and review `bun.lock`; commit
-that generated file, then use `bun install --frozen-lockfile --ignore-scripts`
-for reproducible installs. No hand-authored or unverified lockfile is supplied.
-No Node or pnpm runtime is required by the proposed development commands.
+The committed native lock and Bun 1.5.0 were verified by the merged foundation CI.
+This revision adds a limited, synthetic compatibility spike:
 
-**Status:** Bun is not installed in the migration workspace. No native Bun
-install, strict typecheck or test result is asserted yet. Host registration,
-MCP transport, persistent SQLite, real provider integrations, media editing and
-CapCut are not implemented. Fixture services are not for real project data.
+```sh
+bun run p0:probe
+# Optional: trusted FFmpeg and ffprobe installed on PATH
+bun run p0:probe --media
+```
+
+This is not an installable plugin or a real project workflow. No actual MCP host
+registration, production SQLite workspace, provider integrations, CapCut handoff
+or editing are verified. See the [P0 compatibility matrix](docs/engineering/P0_COMPATIBILITY.md).
+All production requirement and risk acceptance gates remain open.
 
 ## Engineering
 

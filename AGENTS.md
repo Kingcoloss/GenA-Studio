@@ -1,6 +1,6 @@
 # GenA Studio — engineering instructions
 
-Scope: this repository. The ISO engineering baseline was approved by the owner and merged through PR #1. Clean Architecture is the owner-selected project base; Foundation remediation merged via PR #3; P0 compatibility remains pending. The owner selected Bun as runtime and package manager and GenA Studio as the product name (ADR-0002). Derives from product SRS/design v4.2.1 (issue #4; revised baseline pending PR review). The product is three independent host plugins (Writer, Assets, Editor) with shared local packages; do not build a standalone app. Do not treat proposed MCP/host/provider support as verified.
+Scope: this repository. The ISO engineering baseline was approved by the owner and merged through PR #1. Clean Architecture is the owner-selected project base; Foundation remediation merged via PR #3; P0 compatibility remains pending. The owner selected Bun as runtime and package manager and GenA Studio as the product name (ADR-0002). Derives from product SRS/design v4.2.1 (issue #4; revised design baseline merged via PR #5; P0 implementation acceptance still pending). The product is three independent host plugins (Writer, Assets, Editor) with shared local packages; do not build a standalone app. Do not treat proposed MCP/host/provider support as verified.
 
 ## Required development cycle (ISO-aligned)
 1. Start from an approved issue identifying SRS requirement IDs, scope, risks, acceptance criteria and test approach. Clarify or record any assumption before changing scope.
