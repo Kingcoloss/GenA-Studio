@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "scope": "DESIGN_BASELINE_ONLY",
+  "baseline": "4.2.1",
+  "ownerApproval": "PENDING_EXACT_HEAD",
+  "productionRelease": "BLOCKED",
+  "risks": [
+    {
+      "id": "R-01",
+      "likelihood": 4,
+      "impact": 5,
+      "score": 20,
+      "severity": "Critical",
+      "ownerRole": "Security owner",
+      "gate": "P1/P2",
+      "blockedUntilVerified": "No authenticated provider session",
+      "requirements": [
+        "NFR-02",
+        "CORE-08"
+      ],
+      "treatment": "Private profile, OS permissions, no token in chat/log/ZIP; secret/history scan and redaction",
+      "evidenceRequired": "Credential exposure/revocation and restore drills; no real credentials in fixtures",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-02",
+      "likelihood": 4,
+      "impact": 4,
+      "score": 16,
+      "severity": "Critical",
+      "ownerRole": "Core",
+      "gate": "P1/P2",
+      "blockedUntilVerified": "No paid or ambiguous external submission",
+      "requirements": [
+        "CORE-05",
+        "CORE-07",
+        "NFR-08"
+      ],
+      "treatment": "Durable intent key, reservation, atomic outbox/lease, reconcile UNKNOWN_SUBMISSION; never blind retry",
+      "evidenceRequired": "Crash at prepare/submit/collect/commit; duplicate and concurrent reservation tests",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-03",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "severity": "High",
+      "ownerRole": "Security owner",
+      "gate": "P1/P2",
+      "blockedUntilVerified": "No external upload",
+      "requirements": [
+        "CORE-08",
+        "NFR-02"
+      ],
+      "treatment": "Trusted actor, exact project/provider/origin/file hash scope and consent; provider output untrusted",
+      "evidenceRequired": "Wrong origin/file/path, prompt injection, cross-project and denied upload tests",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-04",
+      "likelihood": 5,
+      "impact": 3,
+      "score": 15,
+      "severity": "High",
+      "ownerRole": "Assets",
+      "gate": "P0/P2",
+      "blockedUntilVerified": "No unsupported provider claim/action",
+      "requirements": [
+        "CORE-04",
+        "AST-03",
+        "AST-05"
+      ],
+      "treatment": "Probe version/capability/quotas; pause on selector or model mismatch; explicit fallback",
+      "evidenceRequired": "Compatibility matrix, UI change fixtures, approved provider pilot",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-05",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "severity": "High",
+      "ownerRole": "Core",
+      "gate": "P1",
+      "blockedUntilVerified": "No durable production workspace use",
+      "requirements": [
+        "CORE-03",
+        "CORE-06",
+        "NFR-01"
+      ],
+      "treatment": "Immutable revisions, hash, atomic staging/journal, dependency invalidation and recovery",
+      "evidenceRequired": "Concurrent updates, cross-project refs, crash/reopen, restore tests",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-06",
+      "likelihood": 4,
+      "impact": 3,
+      "score": 12,
+      "severity": "High",
+      "ownerRole": "Editor",
+      "gate": "P0/P3",
+      "blockedUntilVerified": "No unsupported platform or CapCut integration claim",
+      "requirements": [
+        "NFR-05",
+        "EDT-08"
+      ],
+      "treatment": "Verify actual OS/arch/host and CapCut version; manual handoff",
+      "evidenceRequired": "Platform probes, actual reopen/editable tracks or manual import proof",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-07",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "severity": "High",
+      "ownerRole": "Developer",
+      "gate": "P0/P3",
+      "blockedUntilVerified": "No unreviewed dependency or untrusted media processing",
+      "requirements": [
+        "NFR-02",
+        "EDT-01"
+      ],
+      "treatment": "Pin and review lock; SCA/license, bounded media probe, argv and path containment",
+      "evidenceRequired": "Dependency findings triage, malformed media and traversal/command-injection fixtures",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-08",
+      "likelihood": 4,
+      "impact": 3,
+      "score": 12,
+      "severity": "High",
+      "ownerRole": "QA",
+      "gate": "P3/P4",
+      "blockedUntilVerified": "No final release with failed media/coverage",
+      "requirements": [
+        "EDT-02",
+        "EDT-03",
+        "EDT-06",
+        "EDT-09",
+        "NFR-09"
+      ],
+      "treatment": "Exact scene coverage, frame timing and QC; valid voice/captions/playable output",
+      "evidenceRequired": "Portrait render, VFR/trim/crossfade, Thai narration/captions, approved playback",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-09",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "severity": "High",
+      "ownerRole": "Owner",
+      "gate": "P1",
+      "blockedUntilVerified": "No unattended durable projects without recovery",
+      "requirements": [
+        "CORE-06",
+        "NFR-01"
+      ],
+      "treatment": "Consistent encrypted/private backups, disk preflight, restore and retention",
+      "evidenceRequired": "Corrupt disk/DB fixture, checksum and restore exercise",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-10",
+      "likelihood": 4,
+      "impact": 3,
+      "score": 12,
+      "severity": "High",
+      "ownerRole": "Project lead",
+      "gate": "P2/P4",
+      "blockedUntilVerified": "No unsupported price/performance claim",
+      "requirements": [
+        "CORE-10",
+        "NFR-08",
+        "NFR-10"
+      ],
+      "treatment": "Bound budget; measure accepted output cost, time and quality",
+      "evidenceRequired": "Actual authorized pilot benchmarks with p50/p95 and limitations",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-11",
+      "likelihood": 4,
+      "impact": 4,
+      "score": 16,
+      "severity": "Critical",
+      "ownerRole": "Repo admin / Owner",
+      "gate": "Merge",
+      "blockedUntilVerified": "No merge without current required CI and explicit owner sign-off",
+      "requirements": [
+        "NFR-01",
+        "NFR-02"
+      ],
+      "treatment": "Active strict required CI, PR-only, no force/delete/bypass; exact SHA manual owner disposition; no independent reviewer assumed",
+      "evidenceRequired": "Verify ruleset/checks, current head/base, review conversation and owner approval; do not merge own work",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-12",
+      "likelihood": 5,
+      "impact": 4,
+      "score": 20,
+      "severity": "Critical",
+      "ownerRole": "Developer",
+      "gate": "Merge",
+      "blockedUntilVerified": "No merge with failed native lock/install/test",
+      "requirements": [
+        "NFR-05",
+        "NFR-01"
+      ],
+      "treatment": "Pinned Bun 1.5.0, reviewed lock, frozen install, native tests, CI logs",
+      "evidenceRequired": "Successful native CI for candidate SHA and committed lock guard",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-13",
+      "likelihood": 3,
+      "impact": 4,
+      "score": 12,
+      "severity": "High",
+      "ownerRole": "Developer",
+      "gate": "P0/P4",
+      "blockedUntilVerified": "No release with unreviewed licenses/provenance",
+      "requirements": [
+        "NFR-02",
+        "NFR-04"
+      ],
+      "treatment": "SBOM, checksums, dependency/license review, build provenance, notices",
+      "evidenceRequired": "Lock-resolved SBOM/license inventory and artifact verification",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-14",
+      "likelihood": 3,
+      "impact": 4,
+      "score": 12,
+      "severity": "High",
+      "ownerRole": "Owner",
+      "gate": "P2",
+      "blockedUntilVerified": "No unapproved reference/voice upload",
+      "requirements": [
+        "CORE-08",
+        "AST-07",
+        "NFR-02"
+      ],
+      "treatment": "Record rights/allowed use, input hash, destination and retention; consent before transfer",
+      "evidenceRequired": "Permission record and negative upload/voice consent cases",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-15",
+      "likelihood": 4,
+      "impact": 4,
+      "score": 16,
+      "severity": "Critical",
+      "ownerRole": "Architect",
+      "gate": "P0/P1",
+      "blockedUntilVerified": "No unverified host write/tool access",
+      "requirements": [
+        "CORE-04",
+        "CORE-08",
+        "NFR-04"
+      ],
+      "treatment": "Verified host/MCP handshake, exact schemas, scoped tool dispatch, fail closed on unsupported and untrusted inputs",
+      "evidenceRequired": "Actual host smoke test, negative schema/injection and authority fixtures",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-16",
+      "likelihood": 3,
+      "impact": 3,
+      "score": 9,
+      "severity": "Medium",
+      "ownerRole": "Security owner",
+      "gate": "P4",
+      "blockedUntilVerified": "No production release without reporting/recovery route",
+      "requirements": [
+        "NFR-02",
+        "NFR-07"
+      ],
+      "treatment": "Private vulnerability intake, escalation, redacted evidence and rotation policy",
+      "evidenceRequired": "Channel test, incident tabletop, recovery and corrective actions",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-17",
+      "likelihood": 4,
+      "impact": 4,
+      "score": 16,
+      "severity": "Critical",
+      "ownerRole": "Assets",
+      "gate": "P1/P2",
+      "blockedUntilVerified": "No production scene using unverified or rejected master revision",
+      "requirements": [
+        "WRI-10",
+        "AST-10",
+        "AST-11",
+        "AST-12"
+      ],
+      "treatment": "Immutable Master revision/hash and allowed variants; independent portrait assets, 6-panel review, human QC, dependency graph",
+      "evidenceRequired": "Seeded drift and actual pilot; reject changed identity, verify 40/50 ordered files, do not crop board",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-18",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "severity": "High",
+      "ownerRole": "Core / Security owner",
+      "gate": "P1",
+      "blockedUntilVerified": "No dependent dispatch on stale, ambiguous or revoked approval",
+      "requirements": [
+        "CORE-08",
+        "CORE-11",
+        "NFR-08",
+        "NFR-11"
+      ],
+      "treatment": "Trusted explicit decision bound to project/EP/gate/revision/actor; separate operation consent; atomic replay protection; no inferred approval",
+      "evidenceRequired": "Negative missing/replayed/cross-project/revoked/stale/untrusted decisions; scope and concurrent retry tests",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-19",
+      "likelihood": 3,
+      "impact": 3,
+      "score": 9,
+      "severity": "Medium",
+      "ownerRole": "QA",
+      "gate": "P1/P2/P4",
+      "blockedUntilVerified": "No unsupported accessibility claim; essential flow blocked without equivalent fallback",
+      "requirements": [
+        "NFR-11",
+        "NFR-12",
+        "NFR-13"
+      ],
+      "treatment": "Thai plain language, ordered text/files, non-color status, labels, accessible keyboard/focus and errors; host-specific fallback",
+      "evidenceRequired": "Selected WCAG cases and nontechnical 6-scene task test; actual 4/5 user target",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    },
+    {
+      "id": "R-20",
+      "likelihood": 4,
+      "impact": 4,
+      "score": 16,
+      "severity": "Critical",
+      "ownerRole": "Assets / Core",
+      "gate": "P1/P2",
+      "blockedUntilVerified": "No external preview/paid retry without bounded consent and reservation",
+      "requirements": [
+        "CORE-05",
+        "CORE-08",
+        "CORE-11",
+        "AST-12",
+        "NFR-08"
+      ],
+      "treatment": "Paid preview included; integer minor-unit maximum and currency, reservation before dispatch, exact scope, idempotency, reconciling unknown",
+      "evidenceRequired": "Unknown cost/no cap/currency mismatch/exceeds cap/duplicate unknown/no consent; reject SC004 only preserve five peers",
+      "runtimeTreatmentStatus": "PENDING",
+      "residual": "TBD",
+      "riskAcceptance": "NOT_ACCEPTED"
+    }
+  ]
+}

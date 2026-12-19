@@ -23,3 +23,10 @@
 ## Rollback / migration
 - Plan:
 - Residual risks:
+
+## Risk disposition (required for scope change)
+- Risk IDs and block conditions / evidence:
+- Exact reviewed head SHA and CI run:
+- Design-only versus implemented/tested evidence:
+- Human owner disposition (pending until actual approval):
+- Residual risk status and next gate (do not infer closure):

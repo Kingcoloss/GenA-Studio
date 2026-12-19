@@ -1,6 +1,6 @@
 # Project management and implementation plan
-Baseline proposal: v4.1-ISO. Status: draft; no implementation gate passed.
-Updated: 2026-12-19. Approval owner: repository owner (pending).
+Baseline proposal: v4.2-ISO. Status: change proposal; Foundation remediation merged, no full milestone gate passed.
+Updated: 2026-12-19. Approval owner: repository owner; product direction approved (issue #4), baseline PR review pending.
 
 ## Objective and scope
 GenA Studio (formerly ShortMediaStudio) will deliver independently installable host plugins Writer, Assets and Editor using versioned shared contracts and local workspace; no standalone application or new cloud service. A creator can complete one episode, switch providers, recover interrupted jobs without duplicate spend, and export a verified cut plus an editable handoff.
@@ -52,12 +52,18 @@ For a one-person project, roles may be combined but reviews and approvals are lo
 | Gate | Deliverables | Exit evidence |
 |---|---|---|
 | P0 | Compatibility spike, package/host layout, environment probe, local MCP, synthetic fixture workspace | Host/OS/architecture/version matrix; shared workspace proof; verified tool availability or explicit unsupported result |
-| P1 | Shared core, stable IDs, revisions, provider registry, approval/ledger; Writer | One approved draft; exact 40/50-scene fixture; route switch; restart and schema tests |
-| P2 | Assets; manual/import, optional host image; Meta browser + approved 6-scene pilot; ElevenLabs timing | Provider capability evidence; resume/reconcile; verified downloads; voice/timestamp test; fallback if unsupported |
-| P3 | Editor (media probe/normalization, timeline, audio/captions, render, CapCut handoff) | Six-clip valid portrait render; Thai subtitle check; actual handoff acceptance or recorded blocker |
-| P4 | Full episode plus scale | Approved complete episode; configured scene count; render/manifest; cost/time metrics; manual effort and known constraints |
+| P1 | Shared core, stable IDs, revisions, provider registry, approval/ledger; Writer, guided creator mode and master registry | One approved draft; exact 40/50-scene fixture; route switch; restart and schema tests |
+| P2 | Assets; manual/import, optional host image; Meta browser + approved 6-scene pilot; ElevenLabs timing | Provider capability evidence; resume/reconcile; verified downloads; six-panel storyboard/review/repair; voice/timestamp test; fallback if unsupported |
+| P3 | Editor (media probe/normalization, storyboard-linked timeline, audio/captions, render, CapCut handoff) | Six-clip valid portrait render; Thai subtitle check; actual handoff acceptance or recorded blocker |
+| P4 | Full episode plus scale | Approved complete episode; configured scene count; render/manifest; cost/time metrics; non-technical usability pilot; manual effort and known constraints |
 
 No live provider test, credentials, payment or publication is authorized by this plan. Ask the owner when required.
 
 ## Configuration, change and records
 Main holds reviewed baseline. Requirement/design revisions, package versions, tool/model versions where available, tests and manifests identify their source commit. Changes describe impact, cost, security, data, test and acceptance, with owner disposition. Maintain traceability and ADRs. Use short-lived branches and PRs, recommend enforceable main branch rules and mandatory checks once repository admin enables them. Private test evidence (real media/accounts) stays outside public Git with access controls and non-sensitive evidence references.
+
+## Creator UX and production gates
+See [Creator Experience](CREATOR_EXPERIENCE.md) and ADR-0003. G1–G6 are production approvals, not project implementation milestones P0–P4. Each milestone delivers usable guided workflows for the features it enables. All new acceptance criteria remain pending; the v1.1 historical risk and compliance report is not re-scored by this design-only change.
+
+### v4.2.1 risk gate refinement
+Before design merge follow PREMERGE_RISK_TREATMENT.md. All owner-approved direction preserved, 57 requirement IDs unchanged. No runtime or paid actions now. Approve exact candidate and design-only scope; for implementation, no high/critical exposure before actual required treatment evidence.

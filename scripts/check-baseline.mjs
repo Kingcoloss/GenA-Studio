@@ -1,6 +1,7 @@
 /** Equivalent engineering-baseline consistency guard; run with Bun. */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { verifyRiskControls } from "./check-risk-controls.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -12,11 +13,13 @@ const required = [
   "docs/engineering/SECURITY_PLAN.md", "docs/engineering/RISK_REGISTER.md",
   "docs/engineering/TRACEABILITY.md", "docs/engineering/RELEASE_CHECKLIST.md",
   "docs/engineering/BACKLOG.md", "docs/engineering/ENGINEERING_STANDARDS.md",
+  "docs/engineering/PREMERGE_RISK_TREATMENT.md", "docs/engineering/RISK_TREATMENT_PLAN.json", "scripts/check-risk-controls.mjs",
+  "docs/engineering/CREATOR_EXPERIENCE.md", "docs/engineering/adr/0003-creator-workflow-storyboard.md",
   "docs/engineering/THREAT_MODEL.md", "docs/engineering/FOUNDATION_REVIEW.md", "SECURITY.md",
   "contracts/v1/tools.json", ".github/workflows/foundation.yml"
 ];
 const exists = name => existsSync(path.join(root, name)) && statSync(path.join(root, name)).isFile();
-const expected = new Set(Object.entries({ CORE: 10, WRI: 9, AST: 9, EDT: 10, NFR: 10 })
+const expected = new Set(Object.entries({ CORE: 11, WRI: 10, AST: 12, EDT: 11, NFR: 13 })
   .flatMap(([prefix, n]) => Array.from({ length: n }, (_, i) => prefix + "-" + String(i + 1).padStart(2, "0"))));
 const errors = required.filter(f => !exists(f)).map(f => "Missing " + f);
 const trace = "docs/engineering/TRACEABILITY.md";
@@ -37,6 +40,7 @@ if (exists(plan)) {
     if (!content.includes(ref)) errors.push("Missing standards baseline: " + ref);
   }
 }
+try { verifyRiskControls(root, unique); } catch (e) { errors.push(String(e.message ?? e)); }
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;

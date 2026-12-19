@@ -1,6 +1,6 @@
 # GenA Studio — engineering instructions
 
-Scope: this repository. The ISO engineering baseline was approved by the owner and merged through PR #1. Clean Architecture is the owner-selected project base; P0 remains under review. The owner selected Bun as runtime and package manager and GenA Studio as the product name (ADR-0002). Derives from product SRS/design v4.1. The product is three independent host plugins (Writer, Assets, Editor) with shared local packages; do not build a standalone app. Do not treat proposed MCP/host/provider support as verified.
+Scope: this repository. The ISO engineering baseline was approved by the owner and merged through PR #1. Clean Architecture is the owner-selected project base; Foundation remediation merged via PR #3; P0 compatibility remains pending. The owner selected Bun as runtime and package manager and GenA Studio as the product name (ADR-0002). Derives from product SRS/design v4.2.1 (issue #4; revised baseline pending PR review). The product is three independent host plugins (Writer, Assets, Editor) with shared local packages; do not build a standalone app. Do not treat proposed MCP/host/provider support as verified.
 
 ## Required development cycle (ISO-aligned)
 1. Start from an approved issue identifying SRS requirement IDs, scope, risks, acceptance criteria and test approach. Clarify or record any assumption before changing scope.
@@ -22,4 +22,8 @@ Scope: this repository. The ISO engineering baseline was approved by the owner a
 - Use path containment and argument arrays (no arbitrary model-controlled shell); validate media and external content; protect backups; least privilege. Explicit review of any third-party dependency/provider update.
 - Windows/macOS and x64/ARM64 are targets, not supported claims until individually tested. No assumption CapCut can import arbitrary timeline JSON or private draft formats.
 
-Read docs/engineering/PROJECT_PLAN.md, QUALITY_PLAN.md, SECURITY_PLAN.md, TRACEABILITY.md and RELEASE_CHECKLIST.md before work. Run `bun run check:baseline` for document consistency; this is not product CI or certification.
+Read docs/engineering/CREATOR_EXPERIENCE.md, PROJECT_PLAN.md, QUALITY_PLAN.md, SECURITY_PLAN.md, TRACEABILITY.md and RELEASE_CHECKLIST.md before work. Run `bun run check:baseline` for document consistency; this is not product CI or certification.
+
+- Deliver creator-friendly chat-first UX from P1. Use optional advanced controls, simple natural-language confirmations, labeled storyboard/text fallback and actionable resume. Preserve revision-bound G1–G6, separate scoped external/paid consent, selective regeneration and human QC. Never make UI convenience an authority to bypass gate checks.
+
+Before merge/release, read docs/engineering/PREMERGE_RISK_TREATMENT.md and RISK_TREATMENT_PLAN.json. All gate/consent, cost ceiling, recovery, reference and accessibility conditions block relevant feature exposure until verified; passing design guard does not accept residual risk. Current SHA and native CI plus explicit human owner disposition required for design-only merge; no auto-merge.

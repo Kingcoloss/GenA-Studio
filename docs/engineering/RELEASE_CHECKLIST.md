@@ -16,3 +16,10 @@ Complete per version; record date, commit SHA, scope, reviewer and owner disposi
 
 ## Evidence record format
 Version / commit / requirement IDs / test command / environment / result / evidence reference / reviewer / date / deviations / corrective action / decision.
+
+## Design baseline merge (v4.2.1)
+- [ ] Verify 20 risk entries and guard, exact candidate SHA, current main and strict native CI.
+- [ ] No changed runtime/provider operations or dependencies outside approved scope.
+- [ ] Owner explicitly accepts documentation-only baseline at exact head (not residual risk acceptance).
+- [ ] High/critical treatments block relevant feature exposure at their gate; no P0 completion or release implied.
+- [ ] If independent approval unavailable, record gap and owner manual sign-off; never substitute model comment.

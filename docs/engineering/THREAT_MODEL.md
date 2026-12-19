@@ -25,3 +25,8 @@ shell command, URL, path or spend. Data outside this diagram is untrusted and ma
 not be repurposed as instructions. Never log raw payload or provider response.
 For all risks actual residual is TBD; no treatment closure from absence of a feature
 unless that feature is explicitly outside the signed-off release scope.
+
+## Planned G1–G6 / storyboard boundary (issue #4)
+Host presentation and QC/provider output are untrusted projections, never approval authority. A creator's explicit scoped decision changes persisted gate state; the application validates actor, inputs/revisions, eligible transition, and separate external/paid consent. Reject stale/replayed approvals and model-supplied changes to scope. Master IDs and hashes must resolve to project files; untrusted storyboard/scene labels cannot select paths or arbitrary operations. R-17/18/19/20 require seed drift, renderer containment, replay, consent, fallbacks and selective retry tests. Actual residual risks remain TBD.
+
+v4.2.1 refinement: F-01/F-02/F-03 specify trusted decision boundary, separate scoped permission, bounded integer minor-unit reserve, replay, stale dependency and UNKNOWN_SUBMISSION reconciliation. Design scenarios in scripts/check-risk-controls.mjs are synthetic only; actual identity propagation, transactional outbox/ledger and provider behavior must be tested before exposure.

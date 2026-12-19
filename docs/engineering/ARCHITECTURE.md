@@ -1,4 +1,4 @@
-# Architecture baseline — v4.1 (public-safe summary)
+# Architecture baseline — v4.2 (public-safe summary)
 
 Three independently registered host plugins share local packages; existing AI host is the user interface.
 
@@ -46,7 +46,7 @@ Application cannot depend on infrastructure, providers or plugins.
 - `plugins/writer`, `plugins/assets`, `plugins/editor`: independent host-agnostic inbound facades. Actual manifests, MCP servers and composition roots are to be implemented and tested per host.
 - `tests`: local unit and synthetic integration/ports tests. Live provider evaluation is separate.
 
-Target baseline: TypeScript, Bun 1.5.0 runtime/package manager/test runner ([ADR-0002](adr/0002-bun-runtime-and-rename.md); native validation pending); future runtime adapters may adopt
+Target baseline: TypeScript, Bun 1.5.0 runtime/package manager/test runner ([ADR-0002](adr/0002-bun-runtime-and-rename.md); native Linux CI foundation verified in PR #3; host/OS compatibility pending); future runtime adapters may adopt
 Zod, SQLite, MCP SDK, Playwright, FFmpeg/ffprobe and Sharp/ImageMagick after
 compatibility and dependency review. See [ADR-0001](adr/0001-clean-architecture.md)
 and [P0 evidence](P0_FOUNDATION_EVIDENCE.md).
@@ -62,3 +62,6 @@ and [P0 evidence](P0_FOUNDATION_EVIDENCE.md).
 
 ## Proposed validation
 Default portrait 1080x1920, 30 fps CFR, H.264/AAC 48 kHz; exact shot coverage, valid frame trims, narration/caption alignment and approved version linkage. Source generation duration and final cut duration are different: trim raw 10s clips to the narrative budget. Host/browser/CapCut support, x64/ARM64, and external generation need real acceptance before marketing as supported.
+
+## Creator workflow and storyboard (ADR-0003)
+Domain: immutable Master Registry and scene bindings, explicit production approval policies and revision dependencies. Application: guided setup, plan/review/approve, batch generation/repair, storyboard-to-timeline use cases. Infrastructure: persistent ledger, contact sheet renderer, QC/provider adapters, media processing. Inbound plugin facades translate conversational intent/status into existing host UI or text/files; no new dashboard or authority. Review panels are projections of distinct scene images. Production image/video is 9:16, not cropped from the board. Refer to [Creator Experience](CREATOR_EXPERIENCE.md).
