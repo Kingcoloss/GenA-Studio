@@ -59,3 +59,13 @@ plugin pilot. No direct commits or auto-merge.
 
 See the existing Apache 2.0 license. Leave private account profiles, keys,
 production assets and media outside this public repository.
+
+## Proposed v4.3.0 design baseline (owner review required)
+
+- [SRS — requirements and stage catalog](docs/engineering/SRS.md)
+- [System Design — host packages, contracts and P0-A/B test plan](docs/engineering/SYSTEM_DESIGN.md)
+- [Risk and compliance delta](docs/engineering/COMPLIANCE_DELTA.md)
+
+PR #11 integrated the Plugin-first direction into develop. This documentation
+revision does not install or implement plugins; all product requirements and
+actual host/provider acceptance remain pending.

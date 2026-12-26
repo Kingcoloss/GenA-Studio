@@ -1,6 +1,6 @@
-# Architecture baseline — v4.2 (public-safe summary)
+# Architecture baseline — v4.3.0 proposed reconciliation (public-safe summary)
 
-Three independently registered host plugins share local packages; existing AI host is the user interface.
+Three independently installable host plugins share local packages; existing AI host is the user interface.
 
 ```mermaid
 flowchart TD
@@ -70,3 +70,5 @@ Domain: immutable Master Registry and scene bindings, explicit production approv
 ## Plugin-first decision (issue #10, ADR-0004)
 
 See [ADR-0004](adr/0004-plugin-first-host-agnostic.md) for the proposed stage registry, per-host adapter/distribution strategy, P0 command acceptance and branch policy. Tool availability is not user-facing command acceptance. Package/skills are inbound adapters; no change to domain dependency direction or authorization authority. All actual host/protocol/provider claims remain pending.
+
+[SRS.md](SRS.md) and [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) specify proposed P0-A/B stage contract, canonical skill packaging, host adapters, fixed fixture invocation and test plan. Owner review required; no new runtime implementation.

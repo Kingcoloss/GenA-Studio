@@ -10,7 +10,8 @@ certification, full ASVS level, SLSA level, or protocol conformance is claimed.
 | OWASP ASVS 5.0; API Security Top 10 2023 | validation, authorization, secret isolation, supplier boundary; REST-specific controls conditional |
 | OWASP LLM Top 10 2025; Agentic Top 10 2026 | untrusted content, no authority from text, explicit human approval before any external effect |
 | JSON Schema 2020-12 | exact field contracts; contracts/v1/tools.json; positive/negative boundary tests |
-| MCP | host-specific protocol/SDK/version probe, local stdio smoke test pending; draft read-only tool catalog is not registered MCP transport |
+| Agent Skills / host package specifications | canonical SKILL.md, per-host manifest/alias, package integrity and actual install/invocation evidence (PA-01–05, PB-01/02); no compatibility claim from schema validation |
+| MCP | optional capability transport; legacy synthetic stdio evidence only, actual SDK/protocol/version and auth review when selected |
 | OpenAPI 3.2.1 / RFC 9457 | N/A until owned HTTP endpoint exists; then approve API contract, errors, auth and lint/test before exposure |
 | NIST AI RMF / GenAI profile | accountable owner, model/asset provenance and evaluation, rights/consent, budget gate |
 | SLSA 1.2 / CycloneDX 1.7 | pin CI Actions, frozen lock, workspace SBOM, hashes; provenance and full tool/provider inventory before release |
@@ -31,7 +32,7 @@ https://www.conventionalcommits.org/en/v1.0.0/ .
 - Before Foundation merge: generated and committed native Bun lock, frozen install,
   passing native type/test/check on candidate commit; review scoped secret scan;
   owner approval. Local Node-only fixture execution is supplementary.
-- P0 host compatibility and true MCP smoke, SQLite/ledger/approval (P1), provider
+- P0-A package/fixture checks and P0-B actual host command compatibility; optional actual MCP proof when selected, SQLite/ledger/approval (P1), provider
   integration (P2), CapCut and editor (P3), and production (P4) remain separate gates.
 - The credential/profile, paid external operation or file egress capability is
   deliberately absent in the current local read-only fixture. Introducing one

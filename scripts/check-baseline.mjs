@@ -19,7 +19,9 @@ const required = [
   "contracts/v1/tools.json", ".github/workflows/foundation.yml",
   "docs/engineering/P0_COMPATIBILITY.md", "scripts/p0-fixture-data.mjs",
   "scripts/p0-mcp-fixture.mjs", "scripts/p0-probe.mjs",
-  "docs/engineering/adr/0004-plugin-first-host-agnostic.md"
+  "docs/engineering/adr/0004-plugin-first-host-agnostic.md",
+  "docs/engineering/SRS.md", "docs/engineering/SYSTEM_DESIGN.md",
+  "docs/engineering/COMPLIANCE_DELTA.md"
 ];
 const exists = name => existsSync(path.join(root, name)) && statSync(path.join(root, name)).isFile();
 const expected = new Set(Object.entries({ CORE: 11, WRI: 10, AST: 12, EDT: 11, NFR: 13 })
