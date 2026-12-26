@@ -56,3 +56,7 @@ and temporary SQLite probe covers only fixture negative paths. It does not
 validate durable recovery, host registration, provider identity, browser profile,
 external submission reconciliation, costs or real editing. No residual risk
 accepted and no formal compliance claim. See P0_COMPATIBILITY.md.
+
+## Issue #10 — plugin-first replan
+
+R-04/06/07/13: host-specific package/skill compatibility and provenance need per-version actual install/invocation/removal, manifest/lock/dependency validation and denied-capability tests. R-05/18/20: stage command is not authority; actual revision-bound gate, identity/consent and atomic budget/recovery evidence still required. R-11/12: develop -> main promotion requires reviewed exact head, CI on both base branches and owner decision; hosting branch rule enforcement not verified. R-03/15: model/skill content cannot select arbitrary shell/path or approve external data use; negative tests required. No change to 20 recorded risk treatments, scores, residual acceptance or production release status.

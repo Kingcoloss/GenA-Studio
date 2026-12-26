@@ -75,3 +75,7 @@ production transactional state and recovery and G1–G6 approval enforcement.
 Playwright browser capability and CapCut handoff require explicit separate real
 tests; real login and paid/external routing require owner action/consent. Keep
 F01–F05 and requirement traceability open and do not claim ISO certification.
+
+## 2026-12-26 — plugin-first direction (issue #10)
+
+PR #7 was merged; PR #9 is now draft on develop, optional infrastructure only. Owner-reported Windows x64 probe (Bun 1.5.0, SQLite 3.54.1 WAL, 3/3 legacy stdio and self-seeding/EOF cleanup) is retained in PR #9 comment 8091607593; no independently reproduced Windows CI/exact checkout SHA or actual host invocation. Actual ChatGPT MCP unavailable in that conversation; cause unknown. macOS ARM64 untested. P0 primary goal is now independently installed stage-command plugins; see ADR-0004 for separate target host acceptance and command pilot. Neither fixture proves a production host or provider route.

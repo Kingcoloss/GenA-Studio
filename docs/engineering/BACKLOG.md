@@ -1,13 +1,18 @@
 # Proposed backlog
 This is a planning artifact, not evidence of completed work.
 
-## EPIC-P0 — compatibility and first reproducible development environment
-- [ ] Confirm supported AI host extension schema and MCP runtime (actual docs + local smoke test).
+## EPIC-P0 — plugin-first / host-agnostic command pilot
+- [ ] Review and approve issue #10/ADR-0004; integrate governance CI into develop.
+- [ ] Define portable stage registry/skills and three independently installable packages; validate manifests/version/hash/commands with Linux CI.
+- [ ] Test ChatGPT Desktop/Codex on Windows x64: installation, skill discovery, actual stage invocation, negative/rollback; record exact version and evidence.
+- [ ] Verify equivalent invocation on a second host (Claude Code or Gemini CLI candidate), and macOS ARM64 when available; unsupported targets remain unverified.
+- [ ] Verify no stage command bypasses gate, revision, capability or consent checks. P0 fixture only; production enforcement remains P1.
+- [ ] Confirm supported AI host extension schemas (actual docs + local smoke test); MCP SDK only when an optional routed capability requires it.
 - [x] Establish the Clean Architecture skeleton, three host-agnostic inbound adapters and a dependency check; no standalone UI.
 - [x] Validate migration to Bun 1.5.0 (ADR-0002): native install, generate/review `bun.lock`, frozen install, strict typecheck and native tests.
 - [ ] Validate Bun strict typecheck and reviewed tooling/types as needed; verify host-specific composition roots and registration.
 - [ ] Probe FFmpeg/ffprobe, Playwright, Bun and SQLite on available target OS/arch.
-  - Issue #6: limited synthetic legacy stdio and SQLite compatibility probe proposed; verify exact PR CI before asserting its result. Real target OS/host remains open.
+  - Issue #6/PR #7: reviewed Linux synthetic legacy stdio/SQLite proof merged. Issue #8/PR #9: unmerged draft; Linux CI and owner-reported Windows x64 probe evidence, actual host unverified. Optional diagnostic only. FFmpeg/Playwright/CapCut actual integration remains later validation.
 - [x] Validate a synthetic in-memory project profile shared by three independent inbound adapters; no persistent workspace yet.
 - [ ] Implement durable, safe local project workspace and verify portability.
 - [ ] Establish unit/contract/integration test runner, secret/dependency scan, branch review/CI checks.

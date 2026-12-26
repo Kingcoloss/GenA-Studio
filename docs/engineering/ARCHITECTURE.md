@@ -5,9 +5,10 @@ Three independently registered host plugins share local packages; existing AI ho
 ```mermaid
 flowchart TD
   U[Creator] --> H[Existing AI host]
-  H --> W[Writer plugin]
-  H --> A[Assets plugin]
-  H --> E[Editor plugin]
+  H --> X[Host-specific packaging and stage invocation]
+  X --> W[Writer plugin skills]
+  X --> A[Assets plugin skills]
+  X --> E[Editor plugin skills]
   W --> C[Shared core contracts]
   A --> C
   E --> C
@@ -15,7 +16,7 @@ flowchart TD
   C --> F[Revisioned project files]
   C --> R[Provider registry]
   R --> N[Native host capabilities]
-  R --> M[MCP adapters]
+  R --> M[Optional MCP provider adapters]
   R --> P[Playwright adapter]
   P --> S[Private browser profile]
   R --> L[Local media tools]
@@ -43,7 +44,7 @@ Application cannot depend on infrastructure, providers or plugins.
 - `packages/domain`: pure profile, capability, and route rules.
 - `packages/application`: project and route use cases, repository and provider-capability ports. Contracts start here and in Domain; boundary DTO/serialization adapters will be added when host schema is verified.
 - `packages/infrastructure`: injected in-memory repository and static fixture capabilities. Future subpackages/adapters implement SQLite, workspace/journal/hash, provider registry, browser, MCP connectors, FFmpeg/ffprobe and image finishing without reversing dependencies.
-- `plugins/writer`, `plugins/assets`, `plugins/editor`: independent host-agnostic inbound facades. Actual manifests, MCP servers and composition roots are to be implemented and tested per host.
+- `plugins/writer`, `plugins/assets`, `plugins/editor`: independent host-agnostic inbound facades. Actual host manifests, portable Agent Skills, stage-command mappings and composition roots are to be implemented/tested per host. MCP is optional infrastructure, not required for invocation.
 - `tests`: local unit and synthetic integration/ports tests. Live provider evaluation is separate.
 
 Target baseline: TypeScript, Bun 1.5.0 runtime/package manager/test runner ([ADR-0002](adr/0002-bun-runtime-and-rename.md); native Linux CI foundation verified in PR #3; host/OS compatibility pending); future runtime adapters may adopt
@@ -65,3 +66,7 @@ Default portrait 1080x1920, 30 fps CFR, H.264/AAC 48 kHz; exact shot coverage, v
 
 ## Creator workflow and storyboard (ADR-0003)
 Domain: immutable Master Registry and scene bindings, explicit production approval policies and revision dependencies. Application: guided setup, plan/review/approve, batch generation/repair, storyboard-to-timeline use cases. Infrastructure: persistent ledger, contact sheet renderer, QC/provider adapters, media processing. Inbound plugin facades translate conversational intent/status into existing host UI or text/files; no new dashboard or authority. Review panels are projections of distinct scene images. Production image/video is 9:16, not cropped from the board. Refer to [Creator Experience](CREATOR_EXPERIENCE.md).
+
+## Plugin-first decision (issue #10, ADR-0004)
+
+See [ADR-0004](adr/0004-plugin-first-host-agnostic.md) for the proposed stage registry, per-host adapter/distribution strategy, P0 command acceptance and branch policy. Tool availability is not user-facing command acceptance. Package/skills are inbound adapters; no change to domain dependency direction or authorization authority. All actual host/protocol/provider claims remain pending.

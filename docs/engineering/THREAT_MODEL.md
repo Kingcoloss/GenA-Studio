@@ -42,3 +42,7 @@ route. Fixed synthetic data only; no cookie/API token, external upload or real
 workspace. It is not an authorized production server. Local malicious filesystem
 races, process crashes, OS isolation, real host authorization and safe durable data
 remain unverified. See P0_COMPATIBILITY.md; F01–F05 remain open.
+
+## Issue #10 — plugin command surface (planned)
+
+A host-specific skill/command accepts untrusted text and resolves only a registered stage with validated project/EP/revision inputs. Skill content, model output or invocation does not grant authorization. Shared application validates permissions, prerequisites, gate state, capability, scoped external/paid consent and safe workspace paths; unsupported host/route fails closed or explicit approved manual fallback. Do not execute a model-selected executable, arbitrary shell or path. Package manifests/skill contents are versioned and verified, not a privileged trust boundary. Actual trusted host identity, package provenance, permission and cross-host tests are pending. No production control or risk acceptance from this plan. Keep R-03/04/05/06/07/11/12/13/15/18/20 open.
