@@ -67,3 +67,7 @@ NFR priority M here is a proposed engineering planning convention because the so
 See FOUNDATION_REVIEW.md for F-01–F-07 test mapping and gaps. The 57 statuses remain Pending until complete acceptance evidence and owner review.
 
 v4.2.1 risk refinement: existing 57 IDs unchanged, all Pending. PREMERGE_RISK_TREATMENT.md and RISK_TREATMENT_PLAN.json map 20 risks to existing requirement IDs, required evidence and fail-closed exposure gates. Design guard and synthetic example decisions are not feature acceptance.
+
+## Issue #10 — plugin-first planning delta (pending approval)
+
+Existing requirement IDs/statuses/gates and risk treatment IDs are unchanged. P0 command/package validation is incremental evidence for CORE-01/04 and NFR-05 (independent install, accurate capability denial, host/OS portability). CORE-02, CORE-08/11, WRI-01/02/03/05/06/10, AST-10/11/12, EDT-11 and NFR-01/02/04/08/11/12/13 apply to later validated use cases and creator experience, not a skills-only/P0 fixture claim. [ADR-0004](adr/0004-plugin-first-host-agnostic.md) specifies proposed command mapping, actual host acceptance, missing prerequisites/denial and rollback. Actual stage implementation remains pending.

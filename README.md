@@ -34,10 +34,17 @@ bun run p0:probe
 bun run p0:probe --media
 ```
 
-This is not an installable plugin or a real project workflow. No actual MCP host
+This is not an installable plugin or a real project workflow. Plugin-first host-neutral stage commands are planned in [ADR-0004](docs/engineering/adr/0004-plugin-first-host-agnostic.md); the local MCP fixture is optional infrastructure evidence, not a plugin entry point. No actual MCP host
 registration, production SQLite workspace, provider integrations, CapCut handoff
 or editing are verified. See the [P0 compatibility matrix](docs/engineering/P0_COMPATIBILITY.md).
 All production requirement and risk acceptance gates remain open.
+
+## Branches
+
+Normal development: short-lived feature branches -> develop via owner-reviewed
+PR and native CI. Main receives separately reviewed milestone promotions only.
+PR #9 is held in draft as optional infrastructure, not a prerequisite of the
+plugin pilot. No direct commits or auto-merge.
 
 ## Engineering
 

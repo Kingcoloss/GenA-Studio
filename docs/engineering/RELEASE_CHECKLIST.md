@@ -3,7 +3,7 @@ Complete per version; record date, commit SHA, scope, reviewer and owner disposi
 
 - [ ] Approved SRS revision and release scope linked to issue/traceability.
 - [ ] Architecture decisions, provider capability matrix and affected security boundaries reviewed.
-- [ ] PR approved; code/build/dependencies versioned; repository settings and required checks verified.
+- [ ] PR approved; code/build/dependencies versioned; repository settings and required checks on develop/main verified; milestone promotion separately accepted.
 - [ ] Requirements in release scope have passing tests or owner-approved disposition; actual provider tests labeled separately.
 - [ ] Test output, defects, corrective actions and residual risks documented; high/critical risk treated or explicit owner disposition meeting policy.
 - [ ] Secret/dependency scan and path/input/approval/redaction checks complete.
@@ -23,3 +23,9 @@ Version / commit / requirement IDs / test command / environment / result / evide
 - [ ] Owner explicitly accepts documentation-only baseline at exact head (not residual risk acceptance).
 - [ ] High/critical treatments block relevant feature exposure at their gate; no P0 completion or release implied.
 - [ ] If independent approval unavailable, record gap and owner manual sign-off; never substitute model comment.
+
+## Plugin-first gate (issue #10)
+- [ ] Review baseline delta/ADR-0004 exact head and CI on develop, with no change to existing gate/risks.
+- [ ] For P0 command pilot, record actual per-host install, version, command activation/result, negative case, removal/rollback, and owner acceptance; distinguish synthetic protocol probes from actual host command evidence.
+- [ ] Test equivalent stage contract on a second host or record unsupported/pending scope and obtain explicit owner disposition; no unverified host support claim.
+- [ ] Main milestone promotion from develop requires a new owner-approved PR with actual scope evidence. No auto-merge; branch-rule enforcement must be verified, not assumed.
