@@ -26,7 +26,8 @@ Version / commit / requirement IDs / test command / environment / result / evide
 
 ## Plugin-first gate (issue #10)
 - [x] Review baseline delta/ADR-0004 exact head and CI; owner approved PR #11 merge to develop (72782bc8e8d8f1e2231d636c072f85722e8a7d00).
-- [ ] Approve SRS/System Design v4.3.0 exact head and risk delta; P0-A issue and PA-01–05 evidence required in separate feature PR.
+- [x] Owner approved SRS/System Design v4.3.0 exact head and risk delta; PR #12 merged into develop.
+- [ ] P0-A issue #13 and PA-01–05 implementation evidence; exact-head native CI and separate owner review/merge.
 - [ ] P0-B: record PB-01/02 actual supported host/OS/result/removal evidence; no claim from P0-A alone.
 - [ ] For P0 command pilot, record actual per-host install, version, command activation/result, negative case, removal/rollback, and owner acceptance; distinguish synthetic protocol probes from actual host command evidence.
 - [ ] Test equivalent stage contract on a second host or record unsupported/pending scope and obtain explicit owner disposition; no unverified host support claim.

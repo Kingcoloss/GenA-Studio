@@ -1,0 +1,314 @@
+{
+  "registryVersion": 1,
+  "stages": [
+    {
+      "id": "project.init",
+      "canonicalSkill": "gena-init",
+      "owners": [
+        "gena-writer"
+      ],
+      "minimumMilestone": "P0-A",
+      "operation": "preview",
+      "prerequisites": [],
+      "schemaVersion": 1,
+      "fixtureEnabled": true,
+      "aliases": {
+        "gena-writer": {
+          "skill": "gena-init",
+          "openai": "gena-init",
+          "claude": "/gena-writer:gena-init",
+          "gemini": "/gena-writer:init"
+        }
+      }
+    },
+    {
+      "id": "project.status",
+      "canonicalSkill": "gena-status",
+      "owners": [
+        "gena-writer",
+        "gena-assets",
+        "gena-editor"
+      ],
+      "minimumMilestone": "P0-A",
+      "operation": "read",
+      "prerequisites": [],
+      "schemaVersion": 1,
+      "fixtureEnabled": true,
+      "aliases": {
+        "gena-writer": {
+          "skill": "gena-writer-status",
+          "openai": "gena-writer-status",
+          "claude": "/gena-writer:gena-writer-status",
+          "gemini": "/gena-writer:status"
+        },
+        "gena-assets": {
+          "skill": "gena-assets-status",
+          "openai": "gena-assets-status",
+          "claude": "/gena-assets:gena-assets-status",
+          "gemini": "/gena-assets:status"
+        },
+        "gena-editor": {
+          "skill": "gena-editor-status",
+          "openai": "gena-editor-status",
+          "claude": "/gena-editor:gena-editor-status",
+          "gemini": "/gena-editor:status"
+        }
+      }
+    },
+    {
+      "id": "writer.plot",
+      "canonicalSkill": "gena-plot",
+      "owners": [
+        "gena-writer"
+      ],
+      "minimumMilestone": "P1",
+      "operation": "draft",
+      "prerequisites": [
+        "project.init"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-writer": {
+          "skill": "gena-plot",
+          "openai": "gena-plot",
+          "claude": "/gena-writer:gena-plot",
+          "gemini": "/gena-writer:plot"
+        }
+      }
+    },
+    {
+      "id": "writer.bible",
+      "canonicalSkill": "gena-bible",
+      "owners": [
+        "gena-writer"
+      ],
+      "minimumMilestone": "P1",
+      "operation": "draft",
+      "prerequisites": [
+        "writer.plot"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-writer": {
+          "skill": "gena-bible",
+          "openai": "gena-bible",
+          "claude": "/gena-writer:gena-bible",
+          "gemini": "/gena-writer:bible"
+        }
+      }
+    },
+    {
+      "id": "writer.script",
+      "canonicalSkill": "gena-script",
+      "owners": [
+        "gena-writer"
+      ],
+      "minimumMilestone": "P1",
+      "operation": "draft",
+      "prerequisites": [
+        "writer.bible"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-writer": {
+          "skill": "gena-script",
+          "openai": "gena-script",
+          "claude": "/gena-writer:gena-script",
+          "gemini": "/gena-writer:script"
+        }
+      }
+    },
+    {
+      "id": "assets.master",
+      "canonicalSkill": "gena-master",
+      "owners": [
+        "gena-assets"
+      ],
+      "minimumMilestone": "P2",
+      "operation": "prepare",
+      "prerequisites": [
+        "writer.script"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-assets": {
+          "skill": "gena-master",
+          "openai": "gena-master",
+          "claude": "/gena-assets:gena-master",
+          "gemini": "/gena-assets:master"
+        }
+      }
+    },
+    {
+      "id": "assets.storyboard",
+      "canonicalSkill": "gena-storyboard",
+      "owners": [
+        "gena-assets"
+      ],
+      "minimumMilestone": "P2",
+      "operation": "prepare",
+      "prerequisites": [
+        "assets.master"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-assets": {
+          "skill": "gena-storyboard",
+          "openai": "gena-storyboard",
+          "claude": "/gena-assets:gena-storyboard",
+          "gemini": "/gena-assets:storyboard"
+        }
+      }
+    },
+    {
+      "id": "assets.image",
+      "canonicalSkill": "gena-image",
+      "owners": [
+        "gena-assets"
+      ],
+      "minimumMilestone": "P2",
+      "operation": "execute",
+      "prerequisites": [
+        "assets.storyboard"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-assets": {
+          "skill": "gena-image",
+          "openai": "gena-image",
+          "claude": "/gena-assets:gena-image",
+          "gemini": "/gena-assets:image"
+        }
+      }
+    },
+    {
+      "id": "assets.video",
+      "canonicalSkill": "gena-video",
+      "owners": [
+        "gena-assets"
+      ],
+      "minimumMilestone": "P2",
+      "operation": "execute",
+      "prerequisites": [
+        "assets.image"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-assets": {
+          "skill": "gena-video",
+          "openai": "gena-video",
+          "claude": "/gena-assets:gena-video",
+          "gemini": "/gena-assets:video"
+        }
+      }
+    },
+    {
+      "id": "assets.voice",
+      "canonicalSkill": "gena-voice",
+      "owners": [
+        "gena-assets"
+      ],
+      "minimumMilestone": "P2",
+      "operation": "execute",
+      "prerequisites": [
+        "writer.script"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-assets": {
+          "skill": "gena-voice",
+          "openai": "gena-voice",
+          "claude": "/gena-assets:gena-voice",
+          "gemini": "/gena-assets:voice"
+        }
+      }
+    },
+    {
+      "id": "editor.edit",
+      "canonicalSkill": "gena-edit",
+      "owners": [
+        "gena-editor"
+      ],
+      "minimumMilestone": "P3",
+      "operation": "prepare",
+      "prerequisites": [
+        "assets.video",
+        "assets.voice"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-editor": {
+          "skill": "gena-edit",
+          "openai": "gena-edit",
+          "claude": "/gena-editor:gena-edit",
+          "gemini": "/gena-editor:edit"
+        }
+      }
+    },
+    {
+      "id": "editor.export",
+      "canonicalSkill": "gena-export",
+      "owners": [
+        "gena-editor"
+      ],
+      "minimumMilestone": "P3",
+      "operation": "execute",
+      "prerequisites": [
+        "editor.edit"
+      ],
+      "schemaVersion": 1,
+      "fixtureEnabled": false,
+      "aliases": {
+        "gena-editor": {
+          "skill": "gena-export",
+          "openai": "gena-export",
+          "claude": "/gena-editor:gena-export",
+          "gemini": "/gena-editor:export"
+        }
+      }
+    },
+    {
+      "id": "project.resume",
+      "canonicalSkill": "gena-resume",
+      "owners": [
+        "gena-writer",
+        "gena-assets",
+        "gena-editor"
+      ],
+      "minimumMilestone": "P0-A",
+      "operation": "read",
+      "prerequisites": [],
+      "schemaVersion": 1,
+      "fixtureEnabled": true,
+      "aliases": {
+        "gena-writer": {
+          "skill": "gena-writer-resume",
+          "openai": "gena-writer-resume",
+          "claude": "/gena-writer:gena-writer-resume",
+          "gemini": "/gena-writer:resume"
+        },
+        "gena-assets": {
+          "skill": "gena-assets-resume",
+          "openai": "gena-assets-resume",
+          "claude": "/gena-assets:gena-assets-resume",
+          "gemini": "/gena-assets:resume"
+        },
+        "gena-editor": {
+          "skill": "gena-editor-resume",
+          "openai": "gena-editor-resume",
+          "claude": "/gena-editor:gena-editor-resume",
+          "gemini": "/gena-editor:resume"
+        }
+      }
+    }
+  ]
+}

@@ -69,3 +69,11 @@ production assets and media outside this public repository.
 PR #11 integrated the Plugin-first direction into develop. This documentation
 revision does not install or implement plugins; all product requirements and
 actual host/provider acceptance remain pending.
+
+## P0-A package candidates (issue #13)
+
+See [P0-A build/test and host pilot guide](docs/engineering/P0_A_PLUGIN_PACKAGES.md).
+Three independent bundles for each of OpenAI, Claude Code and Gemini CLI
+are generated locally with the pinned Bun runtime. Fixed synthetic status,
+resume diagnostic and Writer init preview only. No real provider or MCP
+installation, and no actual host acceptance. Owner review before merge.
