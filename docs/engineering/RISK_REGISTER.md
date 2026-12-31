@@ -60,3 +60,6 @@ accepted and no formal compliance claim. See P0_COMPATIBILITY.md.
 ## Issue #10 — plugin-first replan
 
 R-04/06/07/13: host-specific package/skill compatibility and provenance need per-version actual install/invocation/removal, manifest/lock/dependency validation and denied-capability tests. R-05/18/20: stage command is not authority; actual revision-bound gate, identity/consent and atomic budget/recovery evidence still required. R-11/12: develop -> main promotion requires reviewed exact head, CI on both base branches and owner decision; hosting branch rule enforcement not verified. R-03/15: model/skill content cannot select arbitrary shell/path or approve external data use; negative tests required. No change to 20 recorded risk treatments, scores, residual acceptance or production release status.
+
+## v4.3.0 reconciliation
+COMPLIANCE_DELTA.md and SYSTEM_DESIGN.md expand the evidence plan with PA-01–05 and PB-01/02. R-01/03/15 require bundle containment, allowlisted stage invocations and no secrets or fake authority; R-04/06/07/13 require versioned packaging and actual host/rollback evidence; R-11/12 verify exact-head CI and actual branch rules. R-05/18/20 production controls unchanged. No score change or risk closure; P0-A has synthetic-only scope.

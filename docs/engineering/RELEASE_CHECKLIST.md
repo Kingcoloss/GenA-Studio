@@ -25,7 +25,9 @@ Version / commit / requirement IDs / test command / environment / result / evide
 - [ ] If independent approval unavailable, record gap and owner manual sign-off; never substitute model comment.
 
 ## Plugin-first gate (issue #10)
-- [ ] Review baseline delta/ADR-0004 exact head and CI on develop, with no change to existing gate/risks.
+- [x] Review baseline delta/ADR-0004 exact head and CI; owner approved PR #11 merge to develop (72782bc8e8d8f1e2231d636c072f85722e8a7d00).
+- [ ] Approve SRS/System Design v4.3.0 exact head and risk delta; P0-A issue and PA-01–05 evidence required in separate feature PR.
+- [ ] P0-B: record PB-01/02 actual supported host/OS/result/removal evidence; no claim from P0-A alone.
 - [ ] For P0 command pilot, record actual per-host install, version, command activation/result, negative case, removal/rollback, and owner acceptance; distinguish synthetic protocol probes from actual host command evidence.
 - [ ] Test equivalent stage contract on a second host or record unsupported/pending scope and obtain explicit owner disposition; no unverified host support claim.
 - [ ] Main milestone promotion from develop requires a new owner-approved PR with actual scope evidence. No auto-merge; branch-rule enforcement must be verified, not assumed.

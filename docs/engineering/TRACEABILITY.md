@@ -1,12 +1,12 @@
 # Requirements traceability — public-safe summary
-Source baseline: SRS v4.2.1, System Design v4.2.1 (2026-12-19). The authoritative private documents are retained by the owner; this is a sanitized summary preserving IDs and priorities. M=must, S=should, C=could. Gate indicates planned earliest verification; "Pending" means not implemented, tested or approved. Link actual evidence by exact commit and run ID after verification.
+Source baseline: SRS/System Design v4.2.1 (2026-12-19); proposed v4.3.0 reconciliation (2026-12-26) in SRS.md and SYSTEM_DESIGN.md, pending owner review. The authoritative private documents are retained by the owner; this is a sanitized summary preserving IDs and priorities. M=must, S=should, C=could. Gate indicates planned earliest verification; "Pending" means not implemented, tested or approved. Link actual evidence by exact commit and run ID after verification.
 
 | ID | Priority | Requirement summary | Gate | Acceptance evidence planned | Status |
 |---|---|---|---|---|---|
-| CORE-01 | M | Independent plugins share workspace | P0 | Shared read/write revision fixture | Pending |
+| CORE-01 | M | Independent host plugins and portable stage contracts share compatible workspace | P0 | PA-01/02/03, PB-01/02; actual read/write revisions P1 | Pending |
 | CORE-02 | M | Validated project profile | P1 | Schema positive/negative tests | Pending |
 | CORE-03 | M | Stable IDs, immutable approval and stale revisions | P1 | Revision/staleness tests | Pending |
-| CORE-04 | M | Capability routing and provider identity | P0 | Probe + unsupported route fixture | Pending |
+| CORE-04 | M | Host/provider/route separation and observed capabilities; MCP optional | P0 | PA-01/03/04, PB-01; real provider probe later | Pending |
 | CORE-05 | M | Durable job ledger with intent, attempts and state | P1 | Restart and ambiguous-submit fixture | Pending |
 | CORE-06 | M | Staged hash-verified atomic media ingest | P1 | Crash/reconcile and corrupt import tests | Pending |
 | CORE-07 | M | Pause/resume and retry only allowed jobs | P2 | Restart at partial coverage, recover | Pending |
@@ -20,7 +20,7 @@ Source baseline: SRS v4.2.1, System Design v4.2.1 (2026-12-19). The authoritativ
 | WRI-04 | M | Versioned character/location/prop masters | P1 | Reference resolution and approved masters | Pending |
 | WRI-05 | M | Exact configurable shot count, stable IDs and timing | P1 | 40/50 count, no duplicates, span/ref tests | Pending |
 | WRI-06 | M | Separate ordered image/video prompt blocks | P1 | Count, ordering and reference coverage | Pending |
-| WRI-07 | M | Host-native and selectable alternate text route | P1 | Native fixture + alternate route with unchanged bible | Pending |
+| WRI-07 | M | Host-native default and selectable alternate text route; verified native output via validated port | P1 | Native draft + alternate route with unchanged bible | Pending |
 | WRI-08 | M | Cross-episode continuity review | P1 | Review report linked to revision | Pending |
 | WRI-09 | S | Captions and cover specifications | P1 | Episode-aware export checks | Pending |
 | WRI-10 | M | Master registry and scene/wardrobe/style continuity references | P1 | Scene binding fixture, changed master invalidates dependent approvals | Pending |
@@ -51,7 +51,7 @@ Source baseline: SRS v4.2.1, System Design v4.2.1 (2026-12-19). The authoritativ
 | NFR-02 | M | Security and privacy | P1 | Paths, redaction, credentials and approval tests | Pending |
 | NFR-03 | M | Inspect/resume usability | P2 | Per-scene recovery walkthrough | Pending |
 | NFR-04 | M | Extensible provider contracts | P1 | Fake/unsupported adapter test | Pending |
-| NFR-05 | M | Portability | P0 | Per OS/architecture probe and workspace move | Pending |
+| NFR-05 | M | Per-host package/activation and OS/architecture portability | P0 | PA-02/05, PB-01/02; real workspace move P1 | Pending |
 | NFR-06 | M | Resource behavior | P2 | Worker, stream and disk preflight tests | Pending |
 | NFR-07 | M | Redacted observability | P1 | Structured event/redaction fixture | Pending |
 | NFR-08 | M | Cost control | P1 | Reserve/settle/unknown ledger tests | Pending |
@@ -68,6 +68,8 @@ See FOUNDATION_REVIEW.md for F-01–F-07 test mapping and gaps. The 57 statuses 
 
 v4.2.1 risk refinement: existing 57 IDs unchanged, all Pending. PREMERGE_RISK_TREATMENT.md and RISK_TREATMENT_PLAN.json map 20 risks to existing requirement IDs, required evidence and fail-closed exposure gates. Design guard and synthetic example decisions are not feature acceptance.
 
-## Issue #10 — plugin-first planning delta (pending approval)
+## Issue #10 — plugin-first direction merged; v4.3.0 reconciliation proposed
 
 Existing requirement IDs/statuses/gates and risk treatment IDs are unchanged. P0 command/package validation is incremental evidence for CORE-01/04 and NFR-05 (independent install, accurate capability denial, host/OS portability). CORE-02, CORE-08/11, WRI-01/02/03/05/06/10, AST-10/11/12, EDT-11 and NFR-01/02/04/08/11/12/13 apply to later validated use cases and creator experience, not a skills-only/P0 fixture claim. [ADR-0004](adr/0004-plugin-first-host-agnostic.md) specifies proposed command mapping, actual host acceptance, missing prerequisites/denial and rollback. Actual stage implementation remains pending.
+
+P0-A/B planned test IDs PA-01–05 and PB-01/02 in SYSTEM_DESIGN.md map to the existing CORE/NFR IDs. No test or status is accepted by this document.

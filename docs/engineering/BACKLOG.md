@@ -2,9 +2,10 @@
 This is a planning artifact, not evidence of completed work.
 
 ## EPIC-P0 — plugin-first / host-agnostic command pilot
-- [ ] Review and approve issue #10/ADR-0004; integrate governance CI into develop.
-- [ ] Define portable stage registry/skills and three independently installable packages; validate manifests/version/hash/commands with Linux CI.
-- [ ] Test ChatGPT Desktop/Codex on Windows x64: installation, skill discovery, actual stage invocation, negative/rollback; record exact version and evidence.
+- [x] Owner approved issue #10/ADR-0004 governance and exact-head PR #11; merged into develop.
+- [ ] Review SRS/System Design v4.3.0 and compliance delta; exact-head review then separate P0-A issue/feature branch.
+- [ ] P0-A: implement registry/skills/three packages and deterministic fixture status, init preview, resume diagnostic; validate manifests/version/hash/aliases/deny paths with Linux CI (PA-01–05).
+- [ ] P0-B: test ChatGPT Desktop or eligible Codex surface on Windows x64: installation, skill discovery, actual stage invocation, negative/rollback; record exact version and evidence.
 - [ ] Verify equivalent invocation on a second host (Claude Code or Gemini CLI candidate), and macOS ARM64 when available; unsupported targets remain unverified.
 - [ ] Verify no stage command bypasses gate, revision, capability or consent checks. P0 fixture only; production enforcement remains P1.
 - [ ] Confirm supported AI host extension schemas (actual docs + local smoke test); MCP SDK only when an optional routed capability requires it.

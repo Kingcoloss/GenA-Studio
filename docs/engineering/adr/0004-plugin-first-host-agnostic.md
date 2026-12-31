@@ -1,8 +1,7 @@
 # ADR-0004 — Plugin-first, host-agnostic stage commands
 
-Status: proposed design baseline for owner review, issue #10 (2026-12-26).
-Owner approved the direction, not implementation, merge, P0 acceptance, provider
-use or residual-risk acceptance. Supersedes the MCP-first validation order, not
+Status: direction approved; PR #11 exact head 7008ad099c8d45c819290f2679c28ecb054e1cab merged into develop at 72782bc8e8d8f1e2231d636c072f85722e8a7d00 (2026-12-26).
+Owner approved the direction and governance-only PR #11 merge, not feature implementation, P0 acceptance, provider use or residual-risk acceptance. Supersedes the MCP-first validation order, not
 ADR-0001, ADR-0002 or ADR-0003.
 
 ## Context and decision
@@ -165,7 +164,6 @@ selected route needs it.
   mandatory under R-11/R-12.
 
 No new product requirement IDs, risk scores or acceptance claims. Existing
-SRS/design v4.2.1 remains historical baseline; this design delta must be reviewed
-and reconciled in the next SRS/system-design revision before implementation
+SRS/design v4.2.1 remains historical baseline; the proposed v4.3.0 reconciliation in SRS.md and SYSTEM_DESIGN.md must receive separate owner review before implementation
 beyond this governance scope. See TRACEABILITY, PREMERGE_RISK_TREATMENT and
 RISK_TREATMENT_PLAN for existing gate/block conditions.
