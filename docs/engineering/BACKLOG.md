@@ -3,7 +3,7 @@ This is a planning artifact, not evidence of completed work.
 
 ## EPIC-P0 — plugin-first / host-agnostic command pilot
 - [x] Owner approved issue #10/ADR-0004 governance and exact-head PR #11; merged into develop.
-- [ ] Review SRS/System Design v4.3.0 and compliance delta; exact-head review then separate P0-A issue/feature branch.
+- [x] Owner approved exact-head SRS/System Design v4.3.0 and merged PR #12; separate P0-A issue #13/feature branch.
 - [ ] P0-A: implement registry/skills/three packages and deterministic fixture status, init preview, resume diagnostic; validate manifests/version/hash/aliases/deny paths with Linux CI (PA-01–05).
 - [ ] P0-B: test ChatGPT Desktop or eligible Codex surface on Windows x64: installation, skill discovery, actual stage invocation, negative/rollback; record exact version and evidence.
 - [ ] Verify equivalent invocation on a second host (Claude Code or Gemini CLI candidate), and macOS ARM64 when available; unsupported targets remain unverified.
@@ -39,3 +39,5 @@ Validate actual complete episode, interruption and recovery, verified assets/ZIP
 
 ### Issue #4 pre-merge risk treatment follow-up
 F01/F02 at P1; F03 at P1/P2; F04 at P1/P2; F05 at P4. Actual evidence required per PREMERGE_RISK_TREATMENT.md; guard is documentation and synthetic design validation only. F06 owner review exact SHA before design-only merge.
+
+P0-A candidate: see P0_A_PLUGIN_PACKAGES.md and executable PA-01–05 checks. Mark packaging acceptance only after exact-head native CI and owner review; P0-B and all production features remain pending.

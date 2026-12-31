@@ -15,8 +15,10 @@
     "check:security": "bun scripts/check-security.mjs --tracked",
     "check:contracts": "bun scripts/check-contracts.mjs",
     "sbom": "bun scripts/sbom.mjs",
-    "verify": "bun run check:architecture && bun run check:baseline && bun run check:contracts && bun run check:security && bun run check:types && bun test ./tests && bun run p0:probe",
-    "p0:probe": "bun scripts/p0-probe.mjs"
+    "verify": "bun run check:architecture && bun run check:baseline && bun run check:contracts && bun run check:security && bun run check:types && bun test ./tests && bun run p0:probe && bun run check:p0-packages",
+    "p0:probe": "bun scripts/p0-probe.mjs",
+    "check:p0-packages": "bun scripts/check-p0-packages.mjs",
+    "p0:packages": "bun scripts/p0-packages.mjs"
   },
   "workspaces": [
     "packages/*",

@@ -1,6 +1,6 @@
 # Project management and implementation plan
 Baseline: v4.2.1-ISO design merged in PR #5. Foundation remediation merged; no full milestone gate passed.
-Updated: 2026-12-26. Approval owner: repository owner; v4.2.1 design and limited issue #6 compatibility spike merged (PR #7); plugin-first governance delta issue #10 merged via owner-approved PR #11; v4.3.0 SRS/design reconciliation pending exact-head review. Issue #8/PR #9 held as optional diagnostic.
+Updated: 2026-12-26. Approval owner: repository owner; v4.2.1 design and limited issue #6 compatibility spike merged (PR #7); plugin-first governance delta issue #10 merged via owner-approved PR #11; v4.3.0 SRS/design reconciliation owner-approved and merged via PR #12. P0-A scoped implementation issue #13; owner review and exact-head CI pending for feature merge. Issue #8/PR #9 held as optional diagnostic.
 
 ## Objective and scope
 GenA Studio (formerly ShortMediaStudio) will deliver independently installable host plugins Writer, Assets and Editor using versioned shared contracts and local workspace; no standalone application or new cloud service. A creator can complete one episode, switch providers, recover interrupted jobs without duplicate spend, and export a verified cut plus an editable handoff.

@@ -82,3 +82,6 @@ PR #7 was merged; PR #9 is now draft on develop, optional infrastructure only. O
 
 ## v4.3.0 P0-A/B reconciliation
 Design targets and exact acceptance PA-01–05/PB-01/02 are in SYSTEM_DESIGN.md. Main/develop governance PR #11 merged after explicit owner exact-head approval; packages, installation and actual command execution pending. The legacy smoke remains optional diagnostic; SDK adoption/registration not prerequisite.
+
+## Issue #13 P0-A feature
+See P0_A_PLUGIN_PACKAGES.md for candidate local bundle and fixed synthetic runner checks, and separate actual-host test steps. Legacy MCP fixture remains optional; no actual host/provider/CapCut claims.

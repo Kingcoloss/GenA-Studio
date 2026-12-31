@@ -49,3 +49,6 @@ A host-specific skill/command accepts untrusted text and resolves only a registe
 
 ## v4.3.0 package boundary clarification
 Canonical skill and host mapping data are untrusted as authority; trusted runtime must validate registry version, bundle, stage ID and exact fixture request. Package build rejects path escapes, symlinks, unexpected files, auth configuration, hooks and real data; no arbitrary script or egress. PA-02/04 test denied package/request; PB-01 tests missing capability on an actual host. No trusted actor/approval or production data boundary claimed until P1 controls implemented.
+
+## Issue #13 P0-A fixture boundary
+Bundled runner takes one literal stage argument; package name comes from reviewed verified local package metadata, all project IDs fixed, application rejects wrong owner/unimplemented stage. Trusted source is required; hashed package receipt prevents undetected accidental content change but is not a signature or hostile-code sandbox. CLI records synthetic evidence with hostActivationVerified=false; no host identity, account/provider, database or egress. Tests reject invalid explicit input and changed/archive/extra/symlink payload; actual PB-01/02 and mandatory P1 authorization controls still open.

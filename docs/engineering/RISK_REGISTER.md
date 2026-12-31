@@ -63,3 +63,6 @@ R-04/06/07/13: host-specific package/skill compatibility and provenance need per
 
 ## v4.3.0 reconciliation
 COMPLIANCE_DELTA.md and SYSTEM_DESIGN.md expand the evidence plan with PA-01–05 and PB-01/02. R-01/03/15 require bundle containment, allowlisted stage invocations and no secrets or fake authority; R-04/06/07/13 require versioned packaging and actual host/rollback evidence; R-11/12 verify exact-head CI and actual branch rules. R-05/18/20 production controls unchanged. No score change or risk closure; P0-A has synthetic-only scope.
+
+## Issue #13 package candidate
+PA-01–05 exercise strict stage allowlists, in-memory fixture semantics, manifest/path/receipt restrictions and deterministic builds; actual Bun evidence belongs to feature PR. No provider operation or production workspace. R-01/03/04/05/06/07/11/12/13/15/18/20 remain open; package checks are not a sandbox, signature, trusted host identity or authorization. Current branch rules not verified. No residual-risk acceptance.

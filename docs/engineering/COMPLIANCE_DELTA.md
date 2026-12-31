@@ -41,3 +41,6 @@ evidence; no closure from a proposed design. Branch rules on develop/main
 and independent reviewer capacity are not verified or modified; owner manual
 exact-head review still required. See RISK_REGISTER, THREAT_MODEL, and
 PREMERGE_RISK_TREATMENT for complete scope.
+
+## Issue #13 — P0-A implementation delta
+PR #12 owner-approved exact head 0188dd1e701a4996d637b375fd08ca2144f92f35 merged into develop at 8d47721d4f8c04827040bb04b3e071e14c24fdd0. Scoped P0-A candidate implements 13-stage registry, 9 build targets, deterministic integrity receipts, synthetic read/preview and denial tests. Native CI and review recorded in feature PR; actual host installation/activation not measured. See P0_A_PLUGIN_PACKAGES.md. 57 requirements and 20 risk treatments remain pending; historical report scoring basis unchanged.

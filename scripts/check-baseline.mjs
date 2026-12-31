@@ -21,7 +21,9 @@ const required = [
   "scripts/p0-mcp-fixture.mjs", "scripts/p0-probe.mjs",
   "docs/engineering/adr/0004-plugin-first-host-agnostic.md",
   "docs/engineering/SRS.md", "docs/engineering/SYSTEM_DESIGN.md",
-  "docs/engineering/COMPLIANCE_DELTA.md"
+  "docs/engineering/COMPLIANCE_DELTA.md",
+  "docs/engineering/P0_A_PLUGIN_PACKAGES.md", "contracts/v1/stages.json",
+  "scripts/check-p0-packages.mjs", "scripts/p0-packages.mjs"
 ];
 const exists = name => existsSync(path.join(root, name)) && statSync(path.join(root, name)).isFile();
 const expected = new Set(Object.entries({ CORE: 11, WRI: 10, AST: 12, EDT: 11, NFR: 13 })
